@@ -79,7 +79,7 @@ export const WEAPONS = {
   // ------------------------------------------------------------- slot 3 ----
   knife: {
     id: 'knife',
-    name: 'Knife',
+    name: '匕首',
     slot: 3,
     price: 0,
     damage: 34,
@@ -189,7 +189,7 @@ export const WEAPONS = {
 
   deagle: {
     id: 'deagle',
-    name: 'Night Hawk',
+    name: '夜鹰',
     slot: 2,
     price: 700,
     damage: 58,
@@ -368,7 +368,7 @@ export const WEAPONS = {
   // ------------------------------------------------------------- slot 4 ----
   hegrenade: {
     id: 'hegrenade',
-    name: 'HE Grenade',
+    name: '高爆手雷',
     slot: 4,
     price: 300,
     damage: 98,              // max, radial falloff (combat resolves)
@@ -403,7 +403,7 @@ export const WEAPONS = {
 
   flashbang: {
     id: 'flashbang',
-    name: 'Flashbang',
+    name: '闪光弹',
     slot: 4,
     price: 200,
     damage: 0,
@@ -437,7 +437,7 @@ export const WEAPONS = {
 
   smokegrenade: {
     id: 'smokegrenade',
-    name: 'Smoke',
+    name: '烟雾弹',
     slot: 4,
     price: 300,
     damage: 0,
@@ -471,20 +471,20 @@ export const WEAPONS = {
 };
 
 // ---------------------------------------------------------------------------
-// Gear pseudo-items (handled specially by Weapons.buy; listed so the HUD can
+// 装备 pseudo-items (handled specially by Weapons.buy; listed so the HUD can
 // render name + price rows for them).
 // ---------------------------------------------------------------------------
 export const GEAR = {
   armor: {
     id: 'armor',
-    name: 'Kevlar Vest',
+    name: '防弹衣',
     slot: 0,
     price: CONFIG.ECON.ARMOR_PRICE,
     gear: true,
   },
   kit: {
     id: 'kit',
-    name: 'Defuse Kit',
+    name: '拆弹工具包',
     slot: 0,
     price: CONFIG.ECON.KIT_PRICE,
     gear: true,
@@ -495,11 +495,11 @@ export const GEAR = {
 // Buy menu layout for the HUD.
 // ---------------------------------------------------------------------------
 export const BUY_MENU = [
-  { category: 'Pistols', items: ['glock', 'usp', 'deagle'] },
-  { category: 'SMG', items: ['mp5'] },
-  { category: 'Rifles', items: ['ak47', 'm4a1', 'awp'] },
-  { category: 'Gear', items: ['armor', 'kit'] },
-  { category: 'Grenades', items: ['hegrenade', 'flashbang', 'smokegrenade'] },
+  { category: '手枪', items: ['glock', 'usp', 'deagle'] },
+  { category: '冲锋枪', items: ['mp5'] },
+  { category: '步枪', items: ['ak47', 'm4a1', 'awp'] },
+  { category: '装备', items: ['armor', 'kit'] },
+  { category: '投掷物', items: ['hegrenade', 'flashbang', 'smokegrenade'] },
 ];
 
 // HUD convenience: resolves real weapons AND gear pseudo-items.

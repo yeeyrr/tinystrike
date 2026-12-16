@@ -45,19 +45,19 @@ function humanCallsign(game, value, playerId, preferred = '') {
 // ---------------------------------------------------------------------------
 
 const FALLBACK_NAMES = {
-  knife: 'Knife',
+  knife: '匕首',
   glock: 'G-18',
   usp: 'USP-S',
-  deagle: 'Night Hawk',
+  deagle: '夜鹰',
   mp5: 'MP-5',
   ak47: 'AK-47',
   m4a1: 'M4-A1',
   awp: 'AWP',
-  hegrenade: 'HE Grenade',
-  flashbang: 'Flashbang',
-  smokegrenade: 'Smoke',
-  armor: 'Kevlar Vest',
-  kit: 'Defuse Kit',
+  hegrenade: '高爆手雷',
+  flashbang: '闪光弹',
+  smokegrenade: '烟雾弹',
+  armor: '防弹衣',
+  kit: '拆弹工具包',
 };
 
 const FALLBACK_PRICES = {
@@ -76,11 +76,11 @@ const FALLBACK_MAXCARRY = { hegrenade: 1, flashbang: 2, smokegrenade: 1 };
 const GRENADE_IDS = { hegrenade: 1, flashbang: 1, smokegrenade: 1 };
 
 const FALLBACK_BUY = [
-  { category: 'Pistols', items: ['glock', 'usp', 'deagle'] },
-  { category: 'SMG', items: ['mp5'] },
-  { category: 'Rifles', items: ['ak47', 'm4a1', 'awp'] },
-  { category: 'Gear', items: ['armor', 'kit'] },
-  { category: 'Grenades', items: ['hegrenade', 'flashbang', 'smokegrenade'] },
+  { category: '手枪', items: ['glock', 'usp', 'deagle'] },
+  { category: '冲锋枪', items: ['mp5'] },
+  { category: '步枪', items: ['ak47', 'm4a1', 'awp'] },
+  { category: '装备', items: ['armor', 'kit'] },
+  { category: '投掷物', items: ['hegrenade', 'flashbang', 'smokegrenade'] },
 ];
 
 const MATCH_PHASES = { freeze: 1, live: 1, planted: 1, roundEnd: 1 };
@@ -91,28 +91,28 @@ const MATCH_PHASES = { freeze: 1, live: 1, planted: 1, roundEnd: 1 };
 export const MAP_SELECT_LOAD_DEBOUNCE_MS = 180;
 
 const CAREER_RECORD_LABELS = Object.freeze({
-  matchScore: 'BEST MATCH SCORE',
-  kills: 'MOST KILLS',
-  headshots: 'MOST HEADSHOTS',
-  kd: 'BEST K/D',
-  objectives: 'MOST OBJECTIVES',
-  fastestWin: 'FASTEST WIN',
+  matchScore: '最高单场得分',
+  kills: '最多击杀',
+  headshots: '最多爆头',
+  kd: '最佳 K/D',
+  objectives: '最多任务目标',
+  fastestWin: '最快获胜',
 });
 
 // Kept in the HUD so an older progression response can still offer a concrete
 // next objective. Newer servers may provide `nextAchievements`; those always
 // take precedence when present.
 const CAREER_GOALS = Object.freeze([
-  Object.freeze({ id: 'first_match', title: 'DEPLOYED', description: 'Complete your first match.', value: (p) => p.lifetime?.matches, target: 1 }),
-  Object.freeze({ id: 'first_win', title: 'MISSION ACCOMPLISHED', description: 'Win your first match.', value: (p) => p.lifetime?.wins, target: 1 }),
-  Object.freeze({ id: 'first_headshot', title: 'ON TARGET', description: 'Land your first headshot.', value: (p) => p.lifetime?.headshots, target: 1 }),
-  Object.freeze({ id: 'eliminator_10', title: 'ELIMINATOR', description: 'Reach 10 lifetime eliminations.', value: (p) => p.lifetime?.kills, target: 10 }),
-  Object.freeze({ id: 'veteran_10', title: 'VETERAN', description: 'Complete 10 matches.', value: (p) => p.lifetime?.matches, target: 10 }),
-  Object.freeze({ id: 'headhunter_25', title: 'HEADHUNTER', description: 'Reach 25 lifetime headshots.', value: (p) => p.lifetime?.headshots, target: 25 }),
-  Object.freeze({ id: 'win_streak_3', title: 'HOT STREAK', description: 'Win 3 matches in a row.', value: (p) => p.streaks?.winsCurrent, target: 3 }),
-  Object.freeze({ id: 'objective_10', title: 'OBJECTIVE SPECIALIST', description: 'Complete 10 bomb objectives.', value: (p) => Number(p.lifetime?.plants || 0) + Number(p.lifetime?.defuses || 0), target: 10 }),
-  Object.freeze({ id: 'eliminator_100', title: 'CENTURY', description: 'Reach 100 lifetime eliminations.', value: (p) => p.lifetime?.kills, target: 100 }),
-  Object.freeze({ id: 'map_master', title: 'FIVE FRONTS', description: 'Win on every battleground.', value: (p) => Object.values(p.byMap || {}).filter((map) => Number(map?.wins) > 0).length, target: 5 }),
+  Object.freeze({ id: 'first_match', title: '首次出征', description: '完成你的第一场对局。', value: (p) => p.lifetime?.matches, target: 1 }),
+  Object.freeze({ id: 'first_win', title: '任务完成', description: '赢得你的第一场对局。', value: (p) => p.lifetime?.wins, target: 1 }),
+  Object.freeze({ id: 'first_headshot', title: '精准命中', description: '完成你的第一次爆头。', value: (p) => p.lifetime?.headshots, target: 1 }),
+  Object.freeze({ id: 'eliminator_10', title: '终结者', description: '累计击杀达到 10 次。', value: (p) => p.lifetime?.kills, target: 10 }),
+  Object.freeze({ id: 'veteran_10', title: '老兵', description: '完成 10 场对局。', value: (p) => p.lifetime?.matches, target: 10 }),
+  Object.freeze({ id: 'headhunter_25', title: '猎头者', description: '累计爆头达到 25 次。', value: (p) => p.lifetime?.headshots, target: 25 }),
+  Object.freeze({ id: 'win_streak_3', title: '火热连胜', description: '连续赢得 3 场对局。', value: (p) => p.streaks?.winsCurrent, target: 3 }),
+  Object.freeze({ id: 'objective_10', title: '任务专家', description: '完成 10 次炸弹目标。', value: (p) => Number(p.lifetime?.plants || 0) + Number(p.lifetime?.defuses || 0), target: 10 }),
+  Object.freeze({ id: 'eliminator_100', title: '百人斩', description: '累计击杀达到 100 次。', value: (p) => p.lifetime?.kills, target: 100 }),
+  Object.freeze({ id: 'map_master', title: '五线作战', description: '在全部战场上取胜。', value: (p) => Object.values(p.byMap || {}).filter((map) => Number(map?.wins) > 0).length, target: 5 }),
 ]);
 
 const SVG_CROSS =
@@ -340,7 +340,7 @@ export default class HUD {
           .map((c) => ({ category: c.category, items: c.items.slice() }));
         if (cats.length) {
           const hasGear = cats.some((c) => c.items.indexOf('armor') !== -1 || c.items.indexOf('kit') !== -1);
-          if (!hasGear) cats.push({ category: 'Gear', items: ['armor', 'kit'] });
+          if (!hasGear) cats.push({ category: '装备', items: ['armor', 'kit'] });
           this._buyCats = cats;
         }
       }
@@ -701,7 +701,7 @@ export default class HUD {
     this._el.settingsReset?.addEventListener('click', () => {
       this._cancelBindingCapture('reset');
       settings.reset();
-      this._setSettingsStatus('DEFAULT SETTINGS RESTORED');
+      this._setSettingsStatus('已恢复默认设置');
       this._syncSettingsUi();
     });
     for (const button of this._el.bindingButtons || []) {
@@ -720,14 +720,14 @@ export default class HUD {
 
     this._cancelBindingCapture('superseded');
     this._bindingCaptureAction = definition.id;
-    this._setSettingsStatus('PRESS A KEY FOR ' + definition.label.toUpperCase() + ' · ESC CANCELS');
+    this._setSettingsStatus('请按下 ' + definition.label.toUpperCase() + ' 的新按键 · ESC 取消');
     this._syncSettingsUi();
 
     const started = input.captureNextKey((key, meta = {}) => {
       if (this._bindingCaptureAction !== definition.id) return;
       this._bindingCaptureAction = null;
       if (!key || meta.cancelled) {
-        this._setSettingsStatus('KEY CHANGE CANCELLED');
+        this._setSettingsStatus('按键修改已取消');
         this._syncSettingsUi();
         button?.focus?.();
         return;
@@ -735,12 +735,12 @@ export default class HUD {
 
       const result = settings.rebind(definition.id, key);
       if (result.rejected) {
-        this._setSettingsStatus('THAT KEY CANNOT BE ASSIGNED');
+        this._setSettingsStatus('该按键无法分配');
       } else if (result.swappedActionId) {
         const swapped = bindingDefinition(result.swappedActionId);
         this._setSettingsStatus(
-          definition.label.toUpperCase() + ' AND ' +
-          (swapped?.label || result.swappedActionId).toUpperCase() + ' SWAPPED'
+          definition.label.toUpperCase() + ' 与 ' +
+          (swapped?.label || result.swappedActionId).toUpperCase() + ' 已交换'
         );
       } else {
         this._setSettingsStatus(
@@ -753,7 +753,7 @@ export default class HUD {
 
     if (!started) {
       this._bindingCaptureAction = null;
-      this._setSettingsStatus('RETURN TO THE MENU BEFORE CHANGING KEYS');
+      this._setSettingsStatus('请先返回主菜单再修改按键');
       this._syncSettingsUi();
     }
   }
@@ -800,14 +800,14 @@ export default class HUD {
       const capturing = actionId === this._bindingCaptureAction;
       const label = this._bindingLabel(actionId);
       const key = button.querySelector?.('kbd');
-      if (key) key.textContent = capturing ? 'PRESS KEY' : label;
+      if (key) key.textContent = capturing ? '请按键' : label;
       button.classList?.toggle?.('capturing', capturing);
       button.toggleAttribute?.('aria-busy', capturing);
       button.setAttribute?.(
         'aria-label',
         capturing
-          ? 'Press a key for ' + (definition?.label || actionId) + '; Escape cancels'
-          : 'Change ' + (definition?.label || actionId) + ', currently ' + label
+          ? '请按下 ' + (definition?.label || actionId) + '；Esc 取消'
+          : '修改 ' + (definition?.label || actionId) + ',，当前为 ' + label
       );
     }
   }
@@ -843,15 +843,15 @@ export default class HUD {
     if (profile) {
       const current = typeof profile.get === 'function' ? profile.get() : profile;
       return {
-        callsign: String(current?.callsign || profile.callsign || 'Operative'),
+        callsign: String(current?.callsign || profile.callsign || '干员'),
         appearanceId: String(current?.appearanceId || profile.appearanceId || 'vanguard'),
       };
     }
     const leaderboard = this.game && this.game.leaderboard;
     return {
       callsign: leaderboard && typeof leaderboard.getPlayerName === 'function'
-        ? String(leaderboard.getPlayerName() || 'Operative')
-        : 'Operative',
+        ? String(leaderboard.getPlayerName() || '干员')
+        : '干员',
       appearanceId: 'vanguard',
     };
   }
@@ -860,10 +860,10 @@ export default class HUD {
     const presets = this.game?.profile?.presets;
     if (Array.isArray(presets) && presets.length) return presets;
     return [
-      { id: 'vanguard', label: 'Vanguard', description: 'Classic field uniform', swatch: '#71845a' },
-      { id: 'ranger', label: 'Ranger', description: 'Urban tactical kit', swatch: '#526d78' },
-      { id: 'breacher', label: 'Breacher', description: 'Heavy assault fatigues', swatch: '#9a7851' },
-      { id: 'shadow', label: 'Shadow', description: 'Dark operations gear', swatch: '#3f4941' },
+      { id: 'vanguard', label: '先锋', description: '经典野战制服', swatch: '#71845a' },
+      { id: 'ranger', label: '游骑兵', description: '城市战术装具', swatch: '#526d78' },
+      { id: 'breacher', label: '爆破手', description: '重型突击作战服', swatch: '#9a7851' },
+      { id: 'shadow', label: '暗影', description: '暗色特战装备', swatch: '#3f4941' },
     ];
   }
 
@@ -874,7 +874,7 @@ export default class HUD {
       '<button class="profile-character" type="button" data-appearance-id="' + esc(preset.id) +
       '" aria-pressed="false"><span class="profile-portrait" aria-hidden="true"><i></i></span>' +
       '<span class="profile-character-copy"><strong>' + esc(preset.label || preset.id) + '</strong>' +
-      '<small>' + esc(preset.description || 'Tactical operative') + '</small></span><b>SELECTED</b></button>'
+      '<small>' + esc(preset.description || '战术干员') + '</small></span><b>已选择</b></button>'
     ).join('');
     for (const [index, button] of [...this._el.profileCharacters.querySelectorAll('[data-appearance-id]')].entries()) {
       const swatch = String(presets[index]?.swatch || '#71845a');
@@ -899,7 +899,7 @@ export default class HUD {
     const current = this._profileSnapshot();
     this._profileAppearance = current.appearanceId;
     const preset = this._profilePresets().find((item) => item.id === current.appearanceId);
-    const appearanceLabel = String(preset?.label || current.appearanceId || 'Vanguard').toUpperCase();
+    const appearanceLabel = String(preset?.label || current.appearanceId || '先锋').toUpperCase();
     if (this._el.profileName) this._el.profileName.value = current.callsign;
     if (this._el.leaderboardName) this._el.leaderboardName.textContent = current.callsign;
     if (this._el.leaderboardCharacter) this._el.leaderboardCharacter.textContent = appearanceLabel;
@@ -916,7 +916,7 @@ export default class HUD {
     const recovery = this.game?.leaderboard?.getIdentityStatus?.() === 'recovery-required';
     if (this._el.progressNewWrap) this._el.progressNewWrap.classList.toggle('recovery', recovery);
     if (this._el.progressNew) {
-      this._el.progressNew.textContent = recovery ? 'START NEW CAREER INSTEAD' : 'START NEW CAREER';
+      this._el.progressNew.textContent = recovery ? '改为新建生涯' : '新建生涯';
     }
     if (recovery && this._profileOpen && this._el.progressDetails) this._el.progressDetails.open = true;
   }
@@ -939,7 +939,7 @@ export default class HUD {
     const client = this.game?.leaderboard;
     if (!client || this._careerLoading || (this._careerLoaded && !force)) return;
     this._careerLoading = true;
-    if (this._el.careerSync) this._el.careerSync.textContent = 'SYNCING PROGRESS…';
+    if (this._el.careerSync) this._el.careerSync.textContent = '正在同步进度…';
     try {
       const progression = typeof client.loadCareer === 'function'
         ? await client.loadCareer()
@@ -952,8 +952,8 @@ export default class HUD {
       const recovery = client.getIdentityStatus?.() === 'recovery-required';
       if (this._el.careerSync) {
         this._el.careerSync.textContent = recovery
-          ? 'PROGRESS KEY NEEDS RECOVERY — OPEN PROFILE'
-          : 'OFFLINE · CACHED PROGRESS SHOWN';
+          ? '进度密钥需要恢复 — 请打开个人资料'
+          : '离线 · 显示缓存的进度';
       }
       this._renderCareer(client.getProgression?.() || null);
     } finally {
@@ -965,7 +965,7 @@ export default class HUD {
     const standing = progression?.standing || {};
     return {
       id: String(standing.id || this.game?.leaderboard?.playerId || ''),
-      name: String(standing.name || this._profileSnapshot().callsign || 'Operative'),
+      name: String(standing.name || this._profileSnapshot().callsign || '干员'),
       score: Math.max(0, Number(standing.score ?? standing.scores?.overall) || 0),
       ranks: standing.ranks || {},
       scores: standing.scores || {},
@@ -975,7 +975,7 @@ export default class HUD {
 
   _rankLabel(value) {
     const rank = Number(value);
-    return Number.isFinite(rank) && rank > 0 ? '#' + Math.round(rank) : 'UNRANKED';
+    return Number.isFinite(rank) && rank > 0 ? '#' + Math.round(rank) : '未定级';
   }
 
   _renderCareer(progression) {
@@ -984,7 +984,7 @@ export default class HUD {
     if (cached) this._lastProgression = cached;
     const data = cached || this._lastProgression || {};
     const standing = this._careerStanding(data);
-    const tierName = String(data.tier?.name || 'Recruit').toUpperCase();
+    const tierName = String(data.tier?.name || '新兵').toUpperCase();
     const level = Math.max(1, Number(data.level) || 1);
     const xpInto = Math.max(0, Number(data.xpIntoLevel) || 0);
     const xpNeed = Math.max(1, Number(data.xpForNextLevel) || 500);
@@ -992,23 +992,23 @@ export default class HUD {
     const profile = this._profileSnapshot();
 
     if (this._el.careerName) this._el.careerName.textContent = standing.name || profile.callsign;
-    if (this._el.careerTier) this._el.careerTier.textContent = tierName + ' · LEVEL ' + level;
+    if (this._el.careerTier) this._el.careerTier.textContent = tierName + ' · ' + level + ' 级';
     if (this._el.careerOverall) this._el.careerOverall.textContent = this._rankLabel(standing.ranks.overall);
     if (this._el.careerBots) this._el.careerBots.textContent = this._rankLabel(standing.ranks.bots);
     if (this._el.careerScore) this._el.careerScore.textContent = standing.score.toLocaleString();
     if (this._el.careerXpFill) this._el.careerXpFill.style.width = xpPct.toFixed(1) + '%';
     if (this._el.careerXpLabel) {
-      this._el.careerXpLabel.textContent = xpInto.toLocaleString() + ' / ' + xpNeed.toLocaleString() + ' XP TO LEVEL ' + (level + 1);
+      this._el.careerXpLabel.textContent = xpInto.toLocaleString() + ' / ' + xpNeed.toLocaleString() + ' XP 升至 ' + (level + 1) + ' 级';
     }
     if (this._el.careerSync) {
       const status = client?.getIdentityStatus?.();
       const achievementStatus = Math.max(0, Number(data.achievementCount) || 0) + '/' +
-        Math.max(0, Number(data.achievementTotal) || 12) + ' ACHIEVEMENTS';
+        Math.max(0, Number(data.achievementTotal) || 12) + ' 成就';
       this._el.careerSync.textContent = client?.persistenceStatus === 'memory-only'
-        ? 'THIS BROWSER BLOCKS AUTO-SAVE · COPY A PROGRESS KEY'
+        ? '此浏览器阻止自动保存 · 请复制进度密钥'
         : status === 'recovery-required'
-        ? 'PROGRESS KEY NEEDS RECOVERY — OPEN PROFILE'
-        : cached ? 'CAREER SAVED · ' + achievementStatus : 'CREATING YOUR SAVED CAREER…';
+        ? '进度密钥需要恢复 — 请打开个人资料'
+        : cached ? '生涯已保存 · ' + achievementStatus : '正在创建已保存的生涯…';
     }
 
     const contract = data.dailyContract || {};
@@ -1019,23 +1019,23 @@ export default class HUD {
       Math.min(Number(progress.wins || 0), Number(targets.wins || 0)) +
       Math.min(Number(progress.kills || 0), Number(targets.kills || 0));
     const dailyPct = contract.completed ? 100 : Math.max(0, Math.min(100, doneTotal / goalTotal * 100));
-    if (this._el.dailyTitle) this._el.dailyTitle.textContent = contract.title || 'DAILY BOT OPS';
+    if (this._el.dailyTitle) this._el.dailyTitle.textContent = contract.title || '每日人机任务';
     if (this._el.dailyDescription) {
       this._el.dailyDescription.textContent = contract.completed
-        ? 'CONTRACT COMPLETE · RETURN TOMORROW FOR A NEW MISSION'
-        : (contract.description || 'Win against bots and sharpen your combat record.');
+        ? '任务已完成 · 明天再来领取新任务'
+        : (contract.description || '与人机对战，磨炼你的战斗记录。');
     }
     if (this._el.dailyProgress) {
       this._el.dailyProgress.textContent =
-        Math.min(Number(progress.matches || 0), Number(targets.matches || 0)) + '/' + (targets.matches || 0) + ' MATCHES  ·  ' +
-        Math.min(Number(progress.wins || 0), Number(targets.wins || 0)) + '/' + (targets.wins || 0) + ' WINS  ·  ' +
-        Math.min(Number(progress.kills || 0), Number(targets.kills || 0)) + '/' + (targets.kills || 0) + ' KILLS';
+        Math.min(Number(progress.matches || 0), Number(targets.matches || 0)) + '/' + (targets.matches || 0) + ' 对局  ·  ' +
+        Math.min(Number(progress.wins || 0), Number(targets.wins || 0)) + '/' + (targets.wins || 0) + ' 胜场  ·  ' +
+        Math.min(Number(progress.kills || 0), Number(targets.kills || 0)) + '/' + (targets.kills || 0) + ' 击杀';
     }
     if (this._el.dailyFill) this._el.dailyFill.style.width = dailyPct.toFixed(1) + '%';
-    if (this._el.dailyReward) this._el.dailyReward.textContent = '+' + Math.max(0, Number(contract.rewardXp) || 250) + ' BONUS XP';
+    if (this._el.dailyReward) this._el.dailyReward.textContent = '+' + Math.max(0, Number(contract.rewardXp) || 250) + ' 奖励经验';
     if (this._el.botCta) {
-      this._el.botCta.querySelector('.btn-main').textContent = contract.completed ? 'KEEP TRAINING' : 'PLAY DAILY BOT OPS';
-      this._el.botCta.querySelector('.btn-sub').textContent = contract.completed ? 'BUILD RECORDS · EARN RANK XP' : 'NO WAITING · START NOW';
+      this._el.botCta.querySelector('.btn-main').textContent = contract.completed ? '继续训练' : '开始每日人机任务';
+      this._el.botCta.querySelector('.btn-sub').textContent = contract.completed ? '刷新记录 · 获取排名经验' : '无需等待 · 立即开始';
     }
     this._renderLeaderboardSelf(data);
     this._renderCareerDossier(data);
@@ -1046,7 +1046,7 @@ export default class HUD {
     if (!this._el.careerPodium) return;
     const top = entries.slice(0, 3);
     if (!top.length) {
-      this._el.careerPodium.innerHTML = '<span>THE BOARD IS OPEN</span><strong>BE THE FIRST TO SET THE PACE</strong>';
+      this._el.careerPodium.innerHTML = '<span>榜单已开放</span><strong>成为第一个定调的人</strong>';
       return;
     }
     this._el.careerPodium.innerHTML = top.map((entry) =>
@@ -1060,12 +1060,12 @@ export default class HUD {
       : null;
     if (this._el.careerRival) {
       this._el.careerRival.textContent = rival
-        ? Math.max(0, rival.score - standing.score + 1).toLocaleString() + ' POINTS TO PASS ' + rival.playerName.toUpperCase()
+        ? Math.max(0, rival.score - standing.score + 1).toLocaleString() + ' 积分即可超越 ' + rival.playerName.toUpperCase()
         : standing.ranks.overall === 1
-          ? 'YOU SET THE PACE · DEFEND #1'
+          ? '你已领跑 · 守住第 1 名'
           : standing.ranks.overall
-            ? this._rankLabel(standing.ranks.overall) + ' OVERALL · ANOTHER WIN MOVES YOU CLOSER'
-            : 'FINISH A MATCH TO ENTER THE RANKS';
+            ? this._rankLabel(standing.ranks.overall) + ' 综合 · 再赢一场就更接近'
+            : '完成一场对局即可进入排名';
     }
   }
 
@@ -1073,12 +1073,12 @@ export default class HUD {
     if (!this._el.leaderboardSelf) return;
     const data = progression || this._lastProgression || {};
     const standing = this._careerStanding(data);
-    const tier = String(data.tier?.name || 'Recruit').toUpperCase();
+    const tier = String(data.tier?.name || '新兵').toUpperCase();
     this._el.leaderboardSelf.innerHTML =
-      '<span><small>YOUR OVERALL RANK</small><strong>' + this._rankLabel(standing.ranks.overall) + '</strong></span>' +
-      '<span><small>SEASON SCORE</small><strong>' + standing.score.toLocaleString() + '</strong></span>' +
-      '<span><small>CAREER LEVEL</small><strong>' + Math.max(1, Number(data.level) || 1) + ' · ' + esc(tier) + '</strong></span>' +
-      '<span><small>ACHIEVEMENTS</small><strong>' + Math.max(0, Number(data.achievementCount) || 0) + '/' + Math.max(0, Number(data.achievementTotal) || 12) + '</strong></span>';
+      '<span><small>你的综合排名</small><strong>' + this._rankLabel(standing.ranks.overall) + '</strong></span>' +
+      '<span><small>赛季积分</small><strong>' + standing.score.toLocaleString() + '</strong></span>' +
+      '<span><small>生涯等级</small><strong>' + Math.max(1, Number(data.level) || 1) + ' · ' + esc(tier) + '</strong></span>' +
+      '<span><small>成就</small><strong>' + Math.max(0, Number(data.achievementCount) || 0) + '/' + Math.max(0, Number(data.achievementTotal) || 12) + '</strong></span>';
   }
 
   _formatCareerRecord(id, value) {
@@ -1098,8 +1098,8 @@ export default class HUD {
       const current = Number(supplied.current ?? supplied.progress?.current ?? supplied.progress);
       const target = Number(supplied.target ?? supplied.progress?.target);
       return {
-        title: String(supplied.title || supplied.name || 'NEXT ACHIEVEMENT').toUpperCase(),
-        description: String(supplied.description || 'Keep playing to unlock it.'),
+        title: String(supplied.title || supplied.name || '下一成就').toUpperCase(),
+        description: String(supplied.description || '继续游玩即可解锁。'),
         current: Number.isFinite(current) ? Math.max(0, current) : null,
         target: Number.isFinite(target) && target > 0 ? target : null,
       };
@@ -1117,14 +1117,14 @@ export default class HUD {
     if (best) return best;
 
     if (!unlocked.has('flawless_match')) {
-      return { title: 'UNTOUCHABLE', description: 'Win with at least 5 kills and no deaths.', current: null, target: null };
+      return { title: '不败之身', description: '以至少 5 次击杀且零死亡赢得对局。', current: null, target: null };
     }
     const level = Math.max(1, Number(progression.level) || 1);
     const xpInto = Math.max(0, Number(progression.xpIntoLevel) || 0);
     const xpNeed = Math.max(1, Number(progression.xpForNextLevel) || 500);
     return {
-      title: 'LEVEL ' + (level + 1),
-      description: Math.max(0, xpNeed - xpInto).toLocaleString() + ' XP REMAINING',
+      title: '等级 ' + (level + 1),
+      description: Math.max(0, xpNeed - xpInto).toLocaleString() + '  XP 待获取',
       current: xpInto,
       target: xpNeed,
     };
@@ -1138,7 +1138,7 @@ export default class HUD {
         const record = records[id];
         const map = record?.mapId ? String(record.mapId).replace(/_/g, ' ').toUpperCase() : '';
         return '<span><small>' + esc(label) + '</small><strong>' + esc(this._formatCareerRecord(id, record?.value)) + '</strong>' +
-          (map ? '<em>' + esc(map) + '</em>' : '<em>SET YOUR RECORD</em>') + '</span>';
+          (map ? '<em>' + esc(map) + '</em>' : '<em>创下你的记录</em>') + '</span>';
       }).join('');
     }
 
@@ -1146,10 +1146,10 @@ export default class HUD {
     if (this._el.careerAchievements) {
       this._el.careerAchievements.innerHTML = achievements.length
         ? achievements.map((achievement) =>
-          '<span><b aria-hidden="true">✦</b><span><strong>' + esc(achievement?.title || 'ACHIEVEMENT') + '</strong>' +
-          '<small>' + esc(achievement?.description || 'Career badge earned.') + '</small></span></span>'
+          '<span><b aria-hidden="true">✦</b><span><strong>' + esc(achievement?.title || '成就') + '</strong>' +
+          '<small>' + esc(achievement?.description || '已获得生涯徽章。') + '</small></span></span>'
         ).join('')
-        : '<p>NO BADGES YET · COMPLETE THE NEXT GOAL TO EARN YOUR FIRST</p>';
+        : '<p>暂无徽章 · 完成下一个目标即可获得首枚</p>';
     }
 
     const goal = this._careerNextGoal(data);
@@ -1157,21 +1157,21 @@ export default class HUD {
       const progress = Number.isFinite(goal.current) && Number.isFinite(goal.target)
         ? ' · ' + Math.min(goal.current, goal.target).toLocaleString() + '/' + goal.target.toLocaleString()
         : '';
-      this._el.careerNextGoal.textContent = 'NEXT: ' + goal.title + progress + ' — ' + goal.description;
+      this._el.careerNextGoal.textContent = '下一步：' + goal.title + progress + ' — ' + goal.description;
     }
   }
 
   async _copyProgressKey() {
     const key = this.game?.leaderboard?.getProgressCode?.() || '';
     if (!key) {
-      if (this._el.progressStatus) this._el.progressStatus.textContent = 'PROGRESS IS STILL SYNCING. TRY AGAIN IN A MOMENT.';
+      if (this._el.progressStatus) this._el.progressStatus.textContent = '进度仍在同步，请稍后再试。';
       return;
     }
     try {
       await navigator.clipboard.writeText(key);
-      if (this._el.progressStatus) this._el.progressStatus.textContent = 'PRIVATE PROGRESS KEY COPIED · STORE IT SAFELY';
+      if (this._el.progressStatus) this._el.progressStatus.textContent = '私密进度密钥已复制 · 请妥善保存';
     } catch {
-      if (this._el.progressStatus) this._el.progressStatus.textContent = 'COPY WAS BLOCKED BY THE BROWSER. USE HTTPS AND TRY AGAIN.';
+      if (this._el.progressStatus) this._el.progressStatus.textContent = '浏览器阻止了复制，请使用 HTTPS 后重试。';
     }
   }
 
@@ -1179,15 +1179,15 @@ export default class HUD {
     const client = this.game?.leaderboard;
     const key = String(this._el.progressKey?.value || '').trim();
     if (!client?.restoreProgressCode) return;
-    if (this._el.progressStatus) this._el.progressStatus.textContent = 'VERIFYING PRIVATE PROGRESS KEY…';
+    if (this._el.progressStatus) this._el.progressStatus.textContent = '正在验证私密进度密钥…';
     try {
       const progression = await client.restoreProgressCode(key);
       if (this._el.progressKey) this._el.progressKey.value = '';
       this._careerLoaded = true;
       this._renderCareer(progression);
-      if (this._el.progressStatus) this._el.progressStatus.textContent = 'CAREER RESTORED ON THIS DEVICE';
+      if (this._el.progressStatus) this._el.progressStatus.textContent = '生涯已在本设备恢复';
     } catch (error) {
-      if (this._el.progressStatus) this._el.progressStatus.textContent = String(error?.message || 'COULD NOT RESTORE THAT KEY').toUpperCase();
+      if (this._el.progressStatus) this._el.progressStatus.textContent = String(error?.message || '无法恢复该密钥').toUpperCase();
     }
   }
 
@@ -1208,7 +1208,7 @@ export default class HUD {
     if (!client || typeof client.startFreshProgress !== 'function') return;
     if (this._el.progressNewCommit?.disabled) return;
     if (this._el.progressNewCommit) this._el.progressNewCommit.disabled = true;
-    if (this._el.progressStatus) this._el.progressStatus.textContent = 'CREATING A NEW PERMANENT CAREER…';
+    if (this._el.progressStatus) this._el.progressStatus.textContent = '正在创建新的永久生涯…';
     try {
       await client.startFreshProgress();
       let progression = client.getProgression?.() || null;
@@ -1219,10 +1219,10 @@ export default class HUD {
       this._renderCareer(progression);
       this._setNewCareerConfirm(false);
       this._syncProgressRecoveryUi();
-      if (this._el.progressStatus) this._el.progressStatus.textContent = 'NEW CAREER READY · THIS DEVICE WILL RESUME IT AUTOMATICALLY';
+      if (this._el.progressStatus) this._el.progressStatus.textContent = '新生涯已就绪 · 本设备将自动继续';
     } catch (error) {
       if (this._el.progressStatus) {
-        this._el.progressStatus.textContent = String(error?.message || 'COULD NOT START A NEW CAREER').toUpperCase();
+        this._el.progressStatus.textContent = String(error?.message || '无法新建生涯').toUpperCase();
       }
     } finally {
       if (this._el.progressNewCommit) this._el.progressNewCommit.disabled = false;
@@ -1326,9 +1326,9 @@ export default class HUD {
       }
     }
     const request = ++this._leaderboardRequest;
-    this._setLeaderboardState('loading', 'CONTACTING MATCH SERVERS…');
+    this._setLeaderboardState('loading', '正在连接比赛服务器…');
     if (!client || typeof client.list !== 'function') {
-      this._setLeaderboardState('error', 'LEADERBOARD SERVICE IS NOT READY');
+      this._setLeaderboardState('error', '排行榜服务尚未就绪');
       return;
     }
     try {
@@ -1339,12 +1339,12 @@ export default class HUD {
       this._renderScoringRules(result.scoring);
       const updated = result.updatedAt ? new Date(result.updatedAt) : null;
       const suffix = updated && !Number.isNaN(updated.getTime())
-        ? ' · UPDATED ' + updated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        ? ' · 更新于 ' + updated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         : '';
-      this._setLeaderboardStatus('TOP 50 OPERATIVES' + suffix);
+      this._setLeaderboardStatus('前 50 名干员' + suffix);
     } catch (error) {
       if (request !== this._leaderboardRequest) return;
-      const message = error instanceof Error ? error.message : String(error || 'Unknown error');
+      const message = error instanceof Error ? error.message : String(error || '未知错误');
       this._setLeaderboardState('error', message.toUpperCase());
     }
   }
@@ -1354,9 +1354,9 @@ export default class HUD {
       this._el.leaderboardBody.innerHTML =
         '<div class="lb-state ' + esc(state) + '"><span class="lb-state-mark"></span>' +
         '<strong>' + esc(message) + '</strong>' +
-        (state === 'error' ? '<small>PRESS REFRESH TO TRY AGAIN</small>' : '') + '</div>';
+        (state === 'error' ? '<small>点击刷新重试</small>' : '') + '</div>';
     }
-    this._setLeaderboardStatus(state === 'loading' ? 'SYNCING GLOBAL RANKINGS' : 'SERVICE STATUS');
+    this._setLeaderboardStatus(state === 'loading' ? '正在同步全球排名' : '服务状态');
   }
 
   _setLeaderboardStatus(text) {
@@ -1368,7 +1368,7 @@ export default class HUD {
     if (!entries.length) {
       this._el.leaderboardBody.innerHTML =
         '<div class="lb-state empty"><span class="lb-state-mark">◇</span>' +
-        '<strong>THE BOARD IS WIDE OPEN</strong><small>COMPLETE A MATCH TO CLAIM FIRST PLACE</small></div>';
+        '<strong>榜单完全空缺</strong><small>完成一场对局即可登顶</small></div>';
       return;
     }
     const progression = this.game?.leaderboard?.getProgression?.() || this._lastProgression || {};
@@ -1403,36 +1403,36 @@ export default class HUD {
       rows += '<div class="lb-row rank-' + entry.rank + (isSelf ? ' self' : '') + (entry.pinnedSelf ? ' pinned-self' : '') + '">' +
         '<span class="lb-rank">' + (medal ? '<b>' + medal + '</b>' : '') + '#' + entry.rank + '</span>' +
         '<span class="lb-player">' + esc(entry.playerName) + (isSelf ? '<b class="lb-you">YOU</b>' : '') +
-        (entry.level ? '<small class="lb-career">LVL ' + Math.max(1, Number(entry.level) || 1) + ' · ' + esc(entry.tier?.name || 'RECRUIT') + '</small>' : '') + '</span>' +
+        (entry.level ? '<small class="lb-career">等级 ' + Math.max(1, Number(entry.level) || 1) + ' · ' + esc(entry.tier?.name || '新兵') + '</small>' : '') + '</span>' +
         '<span class="lb-score">' + Number(entry.score).toLocaleString() + '</span>' +
         '<span>' + entry.wins + '</span><span>' + winRate + '%</span><span>' + kd + '</span>' +
         '</div>';
     }
     this._el.leaderboardBody.innerHTML =
-      '<div class="lb-row lb-head"><span>RANK</span><span>OPERATIVE</span><span>SCORE</span>' +
-      '<span>WINS</span><span>WIN%</span><span>K/D</span></div>' + rows;
+      '<div class="lb-row lb-head"><span>排名</span><span>干员</span><span>得分</span>' +
+      '<span>胜场</span><span>胜率</span><span>K/D</span></div>' + rows;
   }
 
   _renderScoringRules(rules) {
     const el = this._el.leaderboard && this._el.leaderboard.querySelector('#hud-leaderboard-rules');
     if (!el) return;
     if (!rules || typeof rules !== 'object') {
-      el.textContent = 'Wins matter most. Kills, headshots, objectives, and completed rounds add score.';
+      el.textContent = '胜利权重最高；击杀、爆头、任务目标与完成的回合也会加分。';
       return;
     }
     const parts = [];
     if (rules.summary) parts.push(String(rules.summary));
     if (Number.isFinite(Number(rules.humanWeight))) {
-      parts.push('Human matches earn ' + Number(rules.humanWeight).toFixed(1).replace(/\.0$/, '') + '× value');
+      parts.push('真人对局获得 ' + Number(rules.humanWeight).toFixed(1).replace(/\.0$/, '') + '× 分值');
     }
     if (Number.isFinite(Number(rules.botDailyFullValueMatches))) {
-      parts.push('first ' + Math.round(Number(rules.botDailyFullValueMatches)) + ' bot matches daily score at full value');
+      parts.push('每天前 ' + Math.round(Number(rules.botDailyFullValueMatches)) + ' 场人机对局按全额计分');
     }
     if (Number.isFinite(Number(rules.botDailyReducedRate))) {
-      parts.push('later bot matches score ' + Math.round(Number(rules.botDailyReducedRate) * 100) + '%');
+      parts.push('之后的人机对局按 ' + Math.round(Number(rules.botDailyReducedRate) * 100) + '%');
     }
     el.textContent = parts.filter(Boolean).join(' · ') ||
-      'Wins matter most. Kills, headshots, objectives, and completed rounds add score.';
+      '胜利权重最高；击杀、爆头、任务目标与完成的回合也会加分。';
   }
 
   _setEndRank(text, state = '') {
@@ -1450,10 +1450,10 @@ export default class HUD {
     const points = Number(result.points?.overall ?? rewards.xpEarned);
     const totalScore = Number(rewards.scoreAfter ?? entry.score ?? response.score);
     const rank = Number(rewards.rankAfter ?? entry.overallRank ?? entry.rank ?? response.rank);
-    let text = 'MATCH RECORDED';
-    if (Number.isFinite(points)) text += ' · +' + Math.round(points).toLocaleString() + ' MATCH POINTS';
-    if (Number.isFinite(totalScore)) text += ' · ' + Math.round(totalScore).toLocaleString() + ' TOTAL';
-    if (Number.isFinite(rank) && rank > 0) text += ' · #' + Math.round(rank) + ' OVERALL';
+    let text = '对局已记录';
+    if (Number.isFinite(points)) text += ' · +' + Math.round(points).toLocaleString() + ' 对局积分';
+    if (Number.isFinite(totalScore)) text += ' · 总分 ' + Math.round(totalScore).toLocaleString();
+    if (Number.isFinite(rank) && rank > 0) text += ' · #' + Math.round(rank) + ' 综合';
     this._setEndRank(text, 'success');
     this._endUnranked = false;
     this._lastReward = { response, rewards, result, progression };
@@ -1486,30 +1486,30 @@ export default class HUD {
     ev.on('round:phase', (d) => this._onRoundPhase(d || {}));
     ev.on('round:end', (d) => this._onRoundEnd(d || {}));
     ev.on('game:end', (d) => { this._endInfo = d || null; this._lastReward = null; });
-    ev.on('leaderboard:submitting', () => this._setEndRank('CALCULATING YOUR RANK…'));
+    ev.on('leaderboard:submitting', () => this._setEndRank('正在计算你的排名…'));
     ev.on('leaderboard:submitted', (d) => this._onLeaderboardSubmitted(d || {}));
     ev.on('leaderboard:unranked', (d) => {
       this._endUnranked = true;
       this._renderUnrankedEndState(d || {});
     });
     ev.on('leaderboard:server-recorded', () => {
-      this._setEndRank('MATCH SERVER IS VERIFYING YOUR REWARDS…', 'pending');
+      this._setEndRank('比赛服务器正在核验你的奖励…', 'pending');
     });
     ev.on('leaderboard:submit-error', (d) => {
       this._setEndRank(d?.permanent
-        ? 'MATCH COULD NOT BE RANKED · ' + String(d.error || 'RESULT REJECTED').toUpperCase()
-        : 'SCORE SAVED — IT WILL SYNC WHEN THE LEADERBOARD IS ONLINE', d?.permanent ? 'error' : 'queued');
+        ? '对局无法计入排名 · ' + String(d.error || '结果被拒绝').toUpperCase()
+        : '积分已保存 — 排行榜恢复后将自动同步', d?.permanent ? 'error' : 'queued');
     });
     ev.on('leaderboard:identity-lost', () => {
-      if (this._el.careerSync) this._el.careerSync.textContent = 'PROGRESS KEY NEEDS RECOVERY — OPEN PROFILE';
+      if (this._el.careerSync) this._el.careerSync.textContent = '进度密钥需要恢复 — 请打开个人资料';
     });
     ev.on('leaderboard:persistence-warning', () => {
-      if (this._el.careerSync) this._el.careerSync.textContent = 'THIS BROWSER BLOCKS AUTO-SAVE · COPY A PROGRESS KEY';
+      if (this._el.careerSync) this._el.careerSync.textContent = '此浏览器阻止自动保存 · 请复制进度密钥';
     });
     ev.on('leaderboard:sync-state', (d) => {
       if (!this._el.careerSync || d?.state === 'ready') return;
-      if (d?.state === 'syncing') this._el.careerSync.textContent = 'RECONNECTING SAVED CAREER…';
-      else if (d?.state === 'error') this._el.careerSync.textContent = 'OFFLINE · CACHED PROGRESS SHOWN';
+      if (d?.state === 'syncing') this._el.careerSync.textContent = '正在重新连接已保存的生涯…';
+      else if (d?.state === 'error') this._el.careerSync.textContent = '离线 · 显示缓存的进度';
     });
     ev.on('progress:updated', (d) => this._renderCareer(d?.progression || null));
     ev.on('leaderboard:career', (d) => this._renderCareer(d?.progression || null));
@@ -1517,7 +1517,7 @@ export default class HUD {
     ev.on('progress:record', (d) => this._showProgressToast('record', d || {}));
     ev.on('progress:level-up', (d) => this._showProgressToast('level', d || {}));
     ev.on('econ:kill', (d) => this._moneyPop(d && d.reward));
-    ev.on('hud:notice', (d) => this._showMsg(d && d.text ? d.text : 'NETWORK UPDATE', '', 2.5));
+    ev.on('hud:notice', (d) => this._showMsg(d && d.text ? d.text : '网络提示', '', 2.5));
     ev.on('ui:toggle-buy', () => this._toggleBuy());
     ev.on('input:lock', () => {
       this._locked = true;
@@ -1681,18 +1681,18 @@ export default class HUD {
       case 'freeze': {
         const dur = Math.max(1.5, (cfg.MATCH && cfg.MATCH.FREEZE_TIME || 6) - 0.5);
         const buyPrompt = this.game.input?.touchMode
-          ? 'TAP $ BUY FOR EQUIPMENT'
-          : 'PRESS ' + this._bindingLabel('buy') + ' TO BUY EQUIPMENT';
-        this._showMsg('BUY PHASE', buyPrompt, dur);
+          ? '点击 $ 购买装备'
+          : '按 ' + this._bindingLabel('buy') + ' 购买装备';
+        this._showMsg('购买阶段', buyPrompt, dur);
         break;
       }
       case 'live':
-        this._showMsg('GO GO GO!', '', 1.3);
+        this._showMsg('快上，快上！', '', 1.3);
         break;
       case 'planted': {
         const fuse = (cfg.MATCH && cfg.MATCH.BOMB_TIME) || 40;
-        const site = d.site ? ('SITE ' + String(d.site).toUpperCase() + ' — ') : '';
-        this._showMsg('THE BOMB HAS BEEN PLANTED', site + fuse + ' SECONDS TO DETONATION', 3.2);
+        const site = d.site ? ('包点 ' + String(d.site).toUpperCase() + ' — ') : '';
+        this._showMsg('炸弹已安放', site + fuse + ' 秒后引爆', 3.2);
         break;
       }
       default:
@@ -1705,17 +1705,17 @@ export default class HUD {
     const st = (this.game && this.game.state) || {};
     const winRounds = (this.game && this.game.config && this.game.config.MATCH &&
       this.game.config.MATCH.WIN_ROUNDS) || 8;
-    const main = d.winner === 'ct' ? 'COUNTER-TERRORISTS WIN' : 'TERRORISTS WIN';
+    const main = d.winner === 'ct' ? '反恐精英胜利' : '恐怖分子胜利';
     const reasons = {
-      elimination: 'ENEMY TEAM ELIMINATED',
-      time: 'TIME RAN OUT',
-      bomb: 'THE BOMB HAS DETONATED',
-      defuse: 'THE BOMB HAS BEEN DEFUSED',
+      elimination: '敌方小队已被歼灭',
+      time: '时间耗尽',
+      bomb: '炸弹已爆炸',
+      defuse: '炸弹已被拆除',
     };
     let sub = reasons[d.reason] || '';
     const sc = st.scores || {};
     if (sc.ct === winRounds - 1 || sc.t === winRounds - 1) {
-      sub += (sub ? '  ·  ' : '') + 'MATCH POINT';
+      sub += (sub ? '  ·  ' : '') + '赛点';
     }
     this._showMsg(main, sub, 3.6);
   }
@@ -1756,7 +1756,7 @@ export default class HUD {
     if (!el) return;
     const hs = !!d.headshot;
     el.classList.toggle('hs', hs);
-    if (this._el.killcueMain) this._el.killcueMain.textContent = hs ? 'HEADSHOT KILL' : 'ENEMY DOWN';
+    if (this._el.killcueMain) this._el.killcueMain.textContent = hs ? '爆头击杀' : '击毙敌人';
     if (this._el.killcueName) {
       this._el.killcueName.textContent = '✕  ' + (d.victimName || '');
     }
@@ -1772,15 +1772,15 @@ export default class HUD {
     const source = kind === 'achievement' ? data.achievement : kind === 'record' ? data.record : data.rewards;
     const tierAfter = data.rewards?.tierAfter;
     const title = kind === 'level'
-      ? ((tierAfter?.name ? String(tierAfter.name).toUpperCase() + ' · ' : '') + 'LEVEL ' + (data.rewards?.levelAfter || this._lastProgression?.level || 'UP'))
-      : String(source?.title || source?.name || source?.label || (kind === 'record' ? 'PERSONAL RECORD' : 'ACHIEVEMENT UNLOCKED')).toUpperCase();
+      ? ((tierAfter?.name ? String(tierAfter.name).toUpperCase() + ' · ' : '') + '等级 ' + (data.rewards?.levelAfter || this._lastProgression?.level || '满级'))
+      : String(source?.title || source?.name || source?.label || (kind === 'record' ? '个人记录' : '成就解锁')).toUpperCase();
     const eyebrow = data.provisional
-      ? 'MATCH MILESTONE'
-      : kind === 'record' ? 'NEW PERSONAL RECORD' : kind === 'level' ? 'CAREER ADVANCEMENT' : 'ACHIEVEMENT UNLOCKED';
+      ? '对局里程碑'
+      : kind === 'record' ? '新的个人记录' : kind === 'level' ? '生涯晋升' : '成就解锁';
     const description = String(source?.description ||
       (kind === 'record' && Number.isFinite(Number(source?.value))
-        ? (source.value + (source.previous != null ? ' · PREVIOUS ' + source.previous : ''))
-        : data.provisional ? 'Finish the match to lock it in.' : 'Added to your permanent career.'));
+        ? (source.value + (source.previous != null ? ' · 此前 ' + source.previous : ''))
+        : data.provisional ? '完成本场对局后计入。' : '已加入你的永久生涯。'));
     const toast = document.createElement('div');
     toast.className = 'progress-toast ' + esc(kind) + (data.provisional ? ' provisional' : ' confirmed');
     const mark = document.createElement('span');
@@ -2000,7 +2000,7 @@ export default class HUD {
       c.round = round;
       const winRounds = (this.game.config && this.game.config.MATCH &&
         this.game.config.MATCH.WIN_ROUNDS) || 8;
-      if (this._el.round) this._el.round.textContent = 'ROUND ' + round + '  ·  FIRST TO ' + winRounds;
+      if (this._el.round) this._el.round.textContent = '第 ' + round + ' 回合  ·  先取 ' + winRounds + ' 胜';
     }
   }
 
@@ -2051,7 +2051,7 @@ export default class HUD {
     const level = (w && Number.isFinite(w.scopeLevel)) ? w.scopeLevel : 1;
     if (level !== this._scopeLevel) {
       this._scopeLevel = level;
-      let text = 'ZOOM ' + level;
+      let text = '倍镜 ' + level;
       const baseFov = (this.game.config && this.game.config.PLAYER && this.game.config.PLAYER.FOV) || 74;
       const fov = this._scopeFov;
       if (fov > 0 && fov < baseFov) {
@@ -2079,7 +2079,7 @@ export default class HUD {
     row.innerHTML =
       '<span class="kf-name kf-' + kTeam + '">' + esc(d.killerName || '?') + '</span>' +
       '<span class="kf-weap">' + esc(wname) + '</span>' +
-      (d.headshot ? '<span class="kf-hs">HS</span>' : '') +
+      (d.headshot ? '<span class="kf-hs">爆头</span>' : '') +
       '<span class="kf-name kf-' + vTeam + '">' + esc(d.victimName || '?') + '</span>';
 
     this._el.feed.appendChild(row);
@@ -2444,10 +2444,10 @@ export default class HUD {
       const hasKit = !!(p && p.hasKit);
       const need = planting ? (cfg.PLANT_TIME || 3.2) : (hasKit ? (cfg.DEFUSE_TIME_KIT || 5) : (cfg.DEFUSE_TIME || 10));
       const frac = clamp((planting ? plantProg : prog) / need, 0, 1);
-      if (this._el.defuseLabel) this._el.defuseLabel.textContent = planting ? 'PLANTING…' : 'DEFUSING…';
+      if (this._el.defuseLabel) this._el.defuseLabel.textContent = planting ? '安放中…' : '拆除中…';
       if (planting && this._el.defuseNote) {
         c.kitNote = null;
-        this._el.defuseNote.textContent = 'ARMING C4 — HOLD STEADY';
+        this._el.defuseNote.textContent = '正在安装 C4 — 保持稳定';
         this._el.defuseNote.classList.remove('kit');
       }
       if (Math.abs(frac - c.defuse) > 0.004) {
@@ -2457,7 +2457,7 @@ export default class HUD {
       if (!planting && hasKit !== c.kitNote) {
         c.kitNote = hasKit;
         if (this._el.defuseNote) {
-          this._el.defuseNote.textContent = hasKit ? 'DEFUSE KIT ATTACHED' : 'NO KIT — HOLD STEADY';
+          this._el.defuseNote.textContent = hasKit ? '已装配拆弹工具包' : '无拆弹工具包 — 保持稳定';
           this._el.defuseNote.classList.toggle('kit', hasKit);
         }
       }
@@ -2465,7 +2465,7 @@ export default class HUD {
 
     // proximity hint
     let hint = false;
-    let hintAction = 'DEFUSE THE BOMB';
+    let hintAction = '拆除炸弹';
     if (!show && phase === 'planted' && p && p.team === 'ct' && p.alive !== false && bomb.pos && p.position) {
       const dx = p.position.x - bomb.pos.x;
       const dz = p.position.z - bomb.pos.z;
@@ -2477,7 +2477,7 @@ export default class HUD {
         for (const site of sites) {
           if (site.box && site.center && site.box.containsPoint(
             { x: p.position.x, y: site.center.y, z: p.position.z }
-          )) { hint = true; hintAction = 'PLANT THE BOMB'; break; }
+          )) { hint = true; hintAction = '安放炸弹'; break; }
         }
       }
     }
@@ -2487,7 +2487,7 @@ export default class HUD {
     }
     if (hint && this._el.useHint) {
       this._el.useHint.innerHTML =
-        'HOLD <kbd>' + esc(this._bindingLabel('use')) + '</kbd> TO ' + hintAction;
+        '长按 <kbd>' + esc(this._bindingLabel('use')) + '</kbd> 即可' + hintAction;
     }
   }
 
@@ -2512,7 +2512,7 @@ export default class HUD {
     const targetName = target
       ? (target.kind === 'human'
           ? humanCallsign(this.game, target.name, targetPlayerId)
-          : String(target.name || 'TEAMMATE'))
+          : String(target.name || '队友'))
       : '';
     const targetKey = `${waiting ? `waiting:${joinRound || '?'}` : ''}:${target ? String(target.id || target.name || '') : ''}`;
     if (dead !== c.dead || dying !== c.dying || targetKey !== c.spectatorKey) {
@@ -2524,27 +2524,27 @@ export default class HUD {
       if (dead) {
         if (this._el.deathMain) {
           this._el.deathMain.textContent = waiting
-            ? `SPAWNING ROUND ${joinRound || 'NEXT'}`
+            ? `正在生成回合 ${joinRound || '下一回合'}`
             : target
-            ? 'SPECTATING ' + targetName.toUpperCase()
-            : 'YOU ARE DEAD';
+            ? '观战中 ' + targetName.toUpperCase()
+            : '你已阵亡';
         }
         if (this._el.deathKiller) {
           if (target) {
-            const team = target.team === 't' ? 'TERRORIST' : 'COUNTER-TERRORIST';
-            const kind = target.kind === 'bot' ? 'BOT' : 'PLAYER';
+            const team = target.team === 't' ? '恐怖分子干员' : '反恐精英干员';
+            const kind = target.kind === 'bot' ? '人机' : '玩家';
             const next = this.game.input?.touchMode
-              ? 'NEXT — SWITCH PLAYER'
-              : this._bindingLabel('jump') + ' — NEXT PLAYER';
+              ? '下一个 — 切换观战玩家'
+              : this._bindingLabel('jump') + ' — 下一个观战目标';
             this._el.deathKiller.textContent = waiting
-              ? 'MID-ROUND JOIN · SPECTATING ' + targetName.toUpperCase() + ' · ' + next
+              ? '中途加入 · 观战中 ' + targetName.toUpperCase() + ' · ' + next
               : team + ' · ' + kind + ' · ' + next;
           } else {
             this._el.deathKiller.textContent = waiting
-              ? 'MID-ROUND JOIN · WAITING FOR DEPLOYMENT'
+              ? '中途加入 · 等待部署'
               : this._deathKiller
-              ? 'ELIMINATED BY ' + this._deathKiller.toUpperCase()
-              : (dying ? 'ELIMINATED' : 'NO LIVING TEAMMATES');
+              ? '被击杀：' + this._deathKiller.toUpperCase()
+              : (dying ? '已阵亡' : '没有存活的队友');
           }
         }
       }
@@ -2597,7 +2597,7 @@ export default class HUD {
           mp.localId || p?.networkId || 'local',
           this.game?.profile?.name,
         )
-      : String(this.game?.profile?.name || p?.name || 'Operative');
+      : String(this.game?.profile?.name || p?.name || '干员');
     const rows = [{
       name: localName,
       team: (p && p.team) || 'ct',
@@ -2641,18 +2641,18 @@ export default class HUD {
     }
     let html = '';
     for (const team of ['ct', 't']) {
-      const label = team === 'ct' ? 'COUNTER-TERRORISTS' : 'TERRORISTS';
+      const label = team === 'ct' ? '反恐精英' : '恐怖分子';
       html += '<div class="sb-team sb-' + team + '"><div class="sb-team-h">' + label + '</div>' +
-      '<table><thead><tr><th class="sb-n">OPERATIVE</th><th>K</th><th>D</th><th class="sb-s">STATUS</th></tr></thead><tbody>';
+      '<table><thead><tr><th class="sb-n">干员</th><th>K</th><th>D</th><th class="sb-s">状态</th></tr></thead><tbody>';
       const teamRows = rows.filter((row) => row.team === team).sort(compareScoreboardRows);
       for (const r of teamRows) {
         const s = r.stats;
         const status = r.alive
-          ? '<span class="sb-alive">ALIVE</span>'
-          : '<span class="sb-kia">' + SVG_SKULL + ' DEAD</span>';
+          ? '<span class="sb-alive">存活</span>'
+          : '<span class="sb-kia">' + SVG_SKULL + ' 阵亡</span>';
         const rowClass = [r.alive ? '' : 'sb-dead', r.local ? 'sb-you' : ''].filter(Boolean).join(' ');
         const current = r.local ? ' aria-current="true"' : '';
-        const ownTag = r.local ? '<span class="sb-self-tag">YOU</span>' : '';
+        const ownTag = r.local ? '<span class="sb-self-tag">你</span>' : '';
         html += '<tr class="' + rowClass + '"' + current + '>' +
           '<td class="sb-n"><span class="sb-name-wrap"><span class="sb-callsign">' + esc(r.name) +
           '</span>' + ownTag + '</span></td><td>' + s.k + '</td><td>' + s.d + '</td>' +
@@ -2691,15 +2691,15 @@ export default class HUD {
           const r = Math.round(clamp(s.rpm / 900, 0.04, 1) * 100);
           bars =
             '<div class="bi-bars">' +
-            '<div class="bi-bar"><em>DMG</em><span class="bi-track"><i style="width:' + d + '%"></i></span></div>' +
-            '<div class="bi-bar"><em>RPM</em><span class="bi-track"><i style="width:' + r + '%"></i></span></div>' +
+            '<div class="bi-bar"><em>伤害</em><span class="bi-track"><i style="width:' + d + '%"></i></span></div>' +
+            '<div class="bi-bar"><em>射速</em><span class="bi-track"><i style="width:' + r + '%"></i></span></div>' +
             '</div>';
         }
         row.innerHTML =
           buyIcon(id) + '<div class="bi-info"><div class="bi-top">' +
           '<span class="bi-name">' + esc(this._names[id] || id) + '</span>' +
           '<span class="bi-price">' + (Number.isFinite(price) ? '$' + price : '—') + '</span>' +
-          '<span class="bi-owned">✓ OWNED</span></div>' + bars + '</div>';
+          '<span class="bi-owned">✓ 已拥有</span></div>' + bars + '</div>';
         row.addEventListener('click', () => this._tryBuy(id));
         cd.appendChild(row);
         this._buyRows.push({
@@ -2730,7 +2730,7 @@ export default class HUD {
     if (bought) {
       const current = typeof w.current === 'function' ? w.current() : null;
       const equipped = w.currentId === id || current?.id === id;
-      this._setBuyFeedback('✓ ' + label + ' PURCHASED' + (equipped ? ' · EQUIPPED' : ''), true);
+      this._setBuyFeedback('✓ ' + label + ' 已购买' + (equipped ? ' · 已装备' : ''), true);
       const row = this._buyRows.find((entry) => entry.id === id);
       if (row?.el) {
         row.el.classList.remove('purchased');
@@ -2738,7 +2738,7 @@ export default class HUD {
         row.el.classList.add('purchased');
       }
     } else {
-      this._setBuyFeedback('PURCHASE UNAVAILABLE', false);
+      this._setBuyFeedback('无法购买', false);
     }
     return bought;
   }
@@ -2752,7 +2752,7 @@ export default class HUD {
   }
 
   _clearBuyFeedback() {
-    if (this._el.buyFeedbackText) this._el.buyFeedbackText.textContent = 'SELECT AN ITEM TO PURCHASE';
+    if (this._el.buyFeedbackText) this._el.buyFeedbackText.textContent = '请选择要购买的物品';
     if (this._el.buyFeedback) {
       this._el.buyFeedback.classList.remove('feedback-success', 'feedback-error');
     }
@@ -2773,7 +2773,7 @@ export default class HUD {
     this._lastBuyToggle = now;
     if (!this._buyOpen && !this._canOpenBuy()) {
       const st = (this.game && this.game.state) || {};
-      if (MATCH_PHASES[st.phase]) this._showMsg('', 'BUY PERIOD OVER', 1.1);
+      if (MATCH_PHASES[st.phase]) this._showMsg('', '购买时间结束', 1.1);
       return;
     }
     this._setBuyOpen(!this._buyOpen);
@@ -2814,8 +2814,8 @@ export default class HUD {
     // header hint — updates only when the whole-second value flips
     const sec = Math.max(0, Math.ceil(Number.isFinite(st.timer) ? st.timer : 0));
     const hint = st.phase === 'freeze'
-      ? 'ROUND LIVE IN ' + sec + 'S'
-      : 'BUY WINDOW OPEN';
+      ? '回合开始倒计时 ' + sec + ' 秒'
+      : '购买阶段已开启';
     if (hint !== this._cache.buyHint) {
       this._cache.buyHint = hint;
       if (this._el.buyTimer) this._el.buyTimer.textContent = hint;
@@ -2914,8 +2914,8 @@ export default class HUD {
 
   _configureEndPrimaryAction() {
     const online = !!this.game?.multiplayer?.active;
-    if (this._el.restartMain) this._el.restartMain.textContent = online ? 'RETURN TO LOBBY' : 'PLAY AGAIN';
-    if (this._el.restartSub) this._el.restartSub.textContent = online ? 'ROOM DIRECTORY' : 'SAME MAP · VS BOTS';
+    if (this._el.restartMain) this._el.restartMain.textContent = online ? '返回房间列表' : '再来一局';
+    if (this._el.restartSub) this._el.restartSub.textContent = online ? '房间列表' : '同地图 · 人机对战';
   }
 
   _handleEndPrimaryAction() {
@@ -2938,18 +2938,18 @@ export default class HUD {
   }
 
   _renderUnrankedEndState() {
-    this._setEndRank('UNRANKED GUEST · NO LEADERBOARD CREDIT', 'unranked');
+    this._setEndRank('未定级访客 · 不计入排行榜', 'unranked');
     if (this._el.endRewards) {
       this._el.endRewards.classList.remove('pending');
       this._el.endRewards.classList.add('unranked');
     }
-    if (this._el.endRewardPoints) this._el.endRewardPoints.textContent = 'NO CREDIT';
-    if (this._el.endRewardRank) this._el.endRewardRank.textContent = 'GUEST';
-    if (this._el.endRewardLevel) this._el.endRewardLevel.textContent = 'CAREER UNCHANGED';
+    if (this._el.endRewardPoints) this._el.endRewardPoints.textContent = '不计分';
+    if (this._el.endRewardRank) this._el.endRewardRank.textContent = '访客';
+    if (this._el.endRewardLevel) this._el.endRewardLevel.textContent = '生涯未变更';
     if (this._el.endXpFill) this._el.endXpFill.style.width = '0%';
-    if (this._el.endXpLabel) this._el.endXpLabel.textContent = 'THIS MATCH DOES NOT CHANGE YOUR SAVED CAREER';
+    if (this._el.endXpLabel) this._el.endXpLabel.textContent = '本场对局不会影响你已保存的生涯';
     if (this._el.endUnlocks) {
-      this._el.endUnlocks.innerHTML = '<span class="steady">REJOIN WITH YOUR RANKED IDENTITY TO EARN PROGRESS</span>';
+      this._el.endUnlocks.innerHTML = '<span class="steady">重新以排名身份加入才能获得进度</span>';
     }
   }
 
@@ -2966,7 +2966,7 @@ export default class HUD {
     if (this._el.endRewardPoints) {
       const points = Number(result.points?.overall);
       this._el.endRewardPoints.textContent = hasResult && Number.isFinite(points)
-        ? '+' + Math.round(points).toLocaleString() : 'SYNCING';
+        ? '+' + Math.round(points).toLocaleString() : '同步中';
     }
     if (this._el.endRewardRank) {
       const before = Number(rewards.rankBefore);
@@ -2975,15 +2975,15 @@ export default class HUD {
         this._el.endRewardRank.textContent = Number.isFinite(before) && before > 0 && before !== after
           ? '#' + Math.round(before) + ' → #' + Math.round(after)
           : '#' + Math.round(after);
-      } else this._el.endRewardRank.textContent = 'UNRANKED';
+      } else this._el.endRewardRank.textContent = '未定级';
     }
     if (this._el.endRewardLevel) {
       const before = Number(rewards.levelBefore);
       const after = Number(rewards.levelAfter ?? progression.level) || 1;
-      const tier = String((rewards.tierAfter || progression.tier)?.name || 'Recruit').toUpperCase();
+      const tier = String((rewards.tierAfter || progression.tier)?.name || '新兵').toUpperCase();
       this._el.endRewardLevel.textContent = Number.isFinite(before) && after > before
-        ? 'LEVEL ' + before + ' → ' + after + ' · ' + tier
-        : 'LEVEL ' + after + ' · ' + tier;
+        ? '等级 ' + before + ' → ' + after + ' · ' + tier
+        : '等级 ' + after + ' · ' + tier;
     }
     const xpInto = Math.max(0, Number(progression.xpIntoLevel) || 0);
     const xpNeed = Math.max(1, Number(progression.xpForNextLevel) || 500);
@@ -2991,19 +2991,19 @@ export default class HUD {
     if (this._el.endXpLabel) {
       const earned = Math.max(0, Number(rewards.xpEarned) || 0);
       this._el.endXpLabel.textContent = hasResult
-        ? '+' + earned.toLocaleString() + ' XP · ' + xpInto.toLocaleString() + '/' + xpNeed.toLocaleString() + ' TO NEXT LEVEL'
-        : 'VERIFYING MATCH REWARDS…';
+        ? '+' + earned.toLocaleString() + ' XP · ' + xpInto.toLocaleString() + '/' + xpNeed.toLocaleString() + ' 升至下一级'
+        : '正在核验对局奖励…';
     }
     if (this._el.endUnlocks) {
       const records = Array.isArray(rewards.newRecords) ? rewards.newRecords : [];
       const achievements = Array.isArray(rewards.newAchievements) ? rewards.newAchievements : [];
       const chips = [
-        ...achievements.map((item) => ({ type: 'achievement', text: '✦ ' + (item.title || 'ACHIEVEMENT') })),
-        ...records.map((item) => ({ type: 'record', text: '◆ ' + (item.label || 'PERSONAL RECORD') })),
+        ...achievements.map((item) => ({ type: 'achievement', text: '✦ ' + (item.title || '成就') })),
+        ...records.map((item) => ({ type: 'record', text: '◆ ' + (item.label || '个人记录') })),
       ];
       this._el.endUnlocks.innerHTML = chips.length
         ? chips.map((item) => '<span class="' + item.type + '">' + esc(item.text) + '</span>').join('')
-        : '<span class="steady">' + (hasResult ? 'CAREER PROGRESS SAVED' : 'REWARDS WILL APPEAR HERE') + '</span>';
+        : '<span class="steady">' + (hasResult ? '生涯进度已保存' : '奖励将显示在这里') + '</span>';
     }
   }
 
@@ -3016,11 +3016,11 @@ export default class HUD {
     const playerTeam = this.game?.player?.team === 't' ? 't' : 'ct';
     const won = winner === playerTeam;
     if (this._el.endTitle) {
-      this._el.endTitle.textContent = won ? 'MISSION ACCOMPLISHED' : 'MISSION FAILED';
+      this._el.endTitle.textContent = won ? '任务完成' : '任务失败';
       this._el.endTitle.classList.toggle('lost', !won);
     }
     if (this._el.endSub) {
-      this._el.endSub.textContent = (winner === 'ct' ? 'COUNTER-TERRORISTS' : 'TERRORISTS') + ' WIN THE MATCH';
+      this._el.endSub.textContent = (winner === 'ct' ? '反恐精英' : '恐怖分子') + ' 赢得本场对局';
     }
     if (this._el.endScore) {
       this._el.endScore.textContent = 'CT  ' + (scores.ct | 0) + '  :  ' + (scores.t | 0) + '  T';
@@ -3030,7 +3030,7 @@ export default class HUD {
       const s = multiplayer?.active
         ? (this._networkStatsById.get(String(multiplayer.localId || '')) || this._stat(multiplayer.localName || 'You'))
         : this._stat('You');
-      this._el.endKd.textContent = 'YOUR RECORD — ' + s.k + ' KILLS  /  ' + s.d + ' DEATHS';
+      this._el.endKd.textContent = '你的战绩 — ' + s.k + ' 击杀  /  ' + s.d + ' 死亡';
     }
     this._configureEndPrimaryAction();
     this._renderEndRewards(null);
@@ -3099,8 +3099,8 @@ export default class HUD {
       '<div id="hud-vignette"></div>' +
       '<div id="hud-deathfx"></div>' +
       '<div id="hud-wedges"></div>' +
-      '<div id="hud-death"><div class="death-inner"><div class="death-main" id="hud-death-main">YOU ARE DEAD</div>' +
-      '<div class="death-sub" id="hud-death-killer">SPECTATING</div></div></div>' +
+      '<div id="hud-death"><div class="death-inner"><div class="death-main" id="hud-death-main">你已阵亡</div>' +
+      '<div class="death-sub" id="hud-death-killer">观战中</div></div></div>' +
 
       // crosshair + hitmarker
       '<div id="hud-crosshair">' +
@@ -3115,7 +3115,7 @@ export default class HUD {
 
       // centered kill confirmation banner (player kills only)
       '<div id="hud-killcue">' +
-      '<div class="kc-main" id="hud-killcue-main">ENEMY DOWN</div>' +
+      '<div class="kc-main" id="hud-killcue-main">击毙敌人</div>' +
       '<div class="kc-name" id="hud-killcue-name"></div>' +
       '</div>' +
 
@@ -3138,7 +3138,7 @@ export default class HUD {
 
       // bottom-right: ammo
       '<div class="hud-panel" id="hud-ammo">' +
-      '<div id="hud-reload">RELOADING</div>' +
+      '<div id="hud-reload">装填中</div>' +
       '<div class="ammo-row"><span class="hud-num" id="hud-ammo-mag">—</span>' +
       '<span class="hud-num" id="hud-ammo-reserve"></span></div>' +
       '<div id="hud-weapon-name"></div>' +
@@ -3150,7 +3150,7 @@ export default class HUD {
       '<span class="hud-num" id="hud-timer-num">0:00</span></div>' +
       '<div id="hud-scores"><span class="sc-ct">CT</span> <span class="hud-num" id="hud-score-ct">0</span>' +
       '<span class="sc-colon">:</span><span class="hud-num" id="hud-score-t">0</span> <span class="sc-t">T</span></div>' +
-      '<div id="hud-round">ROUND 1 · FIRST TO 8</div>' +
+      '<div id="hud-round">ROUND 1 · 先取 8</div>' +
       '</div>' +
 
       // top-right: killfeed
@@ -3164,16 +3164,16 @@ export default class HUD {
       // center: messages / defuse / hint
       '<div id="hud-msg"><div id="hud-msg-main"></div><div id="hud-msg-sub"></div></div>' +
       '<div class="hud-panel" id="hud-defuse">' +
-      '<div class="df-label" id="hud-defuse-label">DEFUSING…</div>' +
+      '<div class="df-label" id="hud-defuse-label">拆除中…</div>' +
       '<div class="df-track"><div id="hud-defuse-fill"></div></div>' +
-      '<div id="hud-defuse-note">NO KIT — HOLD STEADY</div>' +
+      '<div id="hud-defuse-note">无拆弹工具包 — 保持稳定</div>' +
       '</div>' +
-      '<div id="hud-usehint">HOLD <kbd>' + esc(useKey) + '</kbd> TO DEFUSE THE BOMB</div>' +
+      '<div id="hud-usehint">长按 <kbd>' + esc(useKey) + '</kbd> 以拆除炸弹</div>' +
 
       // scoreboard
       '<div id="hud-scoreboard"><div class="hud-panel sb-panel">' +
       '<i class="hud-corner tr"></i><i class="hud-corner bl"></i>' +
-      '<div class="sb-titlebar"><span class="sb-title">TINY STRIKE — SCOREBOARD</span></div>' +
+      '<div class="sb-titlebar"><span class="sb-title">TINY STRIKE — 记分板</span></div>' +
       '<div class="sb-sub" id="hud-sb-score">CT 0 : 0 T</div>' +
       '<div id="hud-sb-body"></div>' +
       '</div></div>' +
@@ -3181,14 +3181,14 @@ export default class HUD {
       // buy menu
       '<div id="hud-buy"><div class="hud-panel buy-panel">' +
       '<i class="hud-corner tr"></i><i class="hud-corner bl"></i>' +
-      '<div class="buy-head"><div class="buy-head-l"><span class="buy-title">BUY EQUIPMENT</span>' +
+      '<div class="buy-head"><div class="buy-head-l"><span class="buy-title">购买装备</span>' +
       '<span class="buy-hint" id="hud-buy-timer"></span></div>' +
       '<div class="buy-head-actions"><span class="buy-funds" id="hud-buy-funds">$ 800</span>' +
       '<button id="hud-buy-close" class="buy-close" type="button" aria-label="Close buy menu">×</button></div></div>' +
       '<div id="hud-buy-cats"></div>' +
       '<div class="buy-foot" id="hud-buy-feedback">' +
-      '<span class="buy-desktop-hint"><kbd id="hud-buy-hint-key">' + esc(buyKey) + '</kbd> / <kbd>ESC</kbd> — CLOSE &nbsp;·&nbsp; </span>' +
-      '<span id="hud-buy-feedback-text" role="status" aria-live="polite" aria-atomic="true">SELECT AN ITEM TO PURCHASE</span></div>' +
+      '<span class="buy-desktop-hint"><kbd id="hud-buy-hint-key">' + esc(buyKey) + '</kbd> / <kbd>ESC</kbd> — 关闭 &nbsp;·&nbsp; </span>' +
+      '<span id="hud-buy-feedback-text" role="status" aria-live="polite" aria-atomic="true">请选择要购买的物品</span></div>' +
       '</div></div>' +
 
       // flash whiteout — over everything in the game layer
@@ -3200,8 +3200,8 @@ export default class HUD {
 
       // ------------------------------------------------ pause overlay
       '<div id="hud-pause"><div class="pause-inner">' +
-      '<div class="pause-main">CLICK TO RESUME</div>' +
-      '<div class="pause-sub">POINTER RELEASED — THE MATCH CONTINUES</div>' +
+      '<div class="pause-main">点击继续</div>' +
+      '<div class="pause-sub">鼠标已释放 — 对局继续</div>' +
       '</div></div>' +
 
       // ------------------------------------------------ main menu
@@ -3211,53 +3211,53 @@ export default class HUD {
       '<div id="hud-menu">' +
       '<div class="mn-scan"></div>' +
       '<div class="mn-top">' +
-      '<div class="mn-op">TACTICAL BOMB DEFUSAL</div>' +
+      '<div class="mn-op">战术炸弹拆除</div>' +
       '<div class="mn-title" data-title="TINY STRIKE">TINY STRIKE</div>' +
       '</div>' +
       '<section class="mn-career" id="hud-career" aria-label="Your career progress">' +
       '<button class="mn-id" id="hud-career-toggle" type="button" aria-expanded="false" aria-controls="hud-career-body">' +
-      '<span class="mn-id-name"><strong id="hud-career-name">OPERATIVE</strong>' +
-      '<span id="hud-career-tier">RECRUIT · LEVEL 1</span></span>' +
+      '<span class="mn-id-name"><strong id="hud-career-name">干员</strong>' +
+      '<span id="hud-career-tier">新兵 · 1 级</span></span>' +
       '<span class="mn-xp"><span class="mn-xp-track"><span id="hud-career-xp-fill"></span></span>' +
-      '<small id="hud-career-xp-label">0 / 500 XP TO LEVEL 2</small></span>' +
-      '<span class="mn-id-stats"><span><small>OVERALL</small><b id="hud-career-overall">UNRANKED</b></span>' +
-      '<span><small>VS BOTS</small><b id="hud-career-bots">UNRANKED</b></span>' +
-      '<span><small>SEASON</small><b id="hud-career-score">0</b></span></span>' +
+      '<small id="hud-career-xp-label">0 / 500 XP 升至 2 级</small></span>' +
+      '<span class="mn-id-stats"><span><small>综合</small><b id="hud-career-overall">未定级</b></span>' +
+      '<span><small>人机</small><b id="hud-career-bots">未定级</b></span>' +
+      '<span><small>赛季</small><b id="hud-career-score">0</b></span></span>' +
       '<b class="mn-chev" aria-hidden="true">+</b></button>' +
       '<div class="mn-career-body" id="hud-career-body" hidden>' +
-      '<div class="mn-career-board"><header><span>GLOBAL TOP 3</span><small id="hud-career-rival">FINISH A MATCH TO ENTER THE RANKS</small></header>' +
-      '<div class="mn-podium" id="hud-career-podium"><span>CONTACTING MATCH SERVERS…</span></div></div>' +
-      '<div class="mn-daily"><header><span id="hud-daily-title">DAILY BOT OPS</span><b id="hud-daily-reward">+250 BONUS XP</b></header>' +
-      '<p id="hud-daily-description">Win against bots and sharpen your combat record.</p>' +
-      '<strong id="hud-daily-progress">0/3 MATCHES · 0/2 WINS · 0/25 KILLS</strong>' +
+      '<div class="mn-career-board"><header><span>全球前 3</span><small id="hud-career-rival">完成一场对局即可进入排名</small></header>' +
+      '<div class="mn-podium" id="hud-career-podium"><span>正在连接比赛服务器…</span></div></div>' +
+      '<div class="mn-daily"><header><span id="hud-daily-title">每日人机任务</span><b id="hud-daily-reward">+250 奖励经验</b></header>' +
+      '<p id="hud-daily-description">与人机对战，磨炼你的战斗记录。</p>' +
+      '<strong id="hud-daily-progress">0/3 场对局 · 0/2 场胜利 · 0/25 次击杀</strong>' +
       '<div class="mn-daily-track"><span id="hud-daily-fill"></span></div></div>' +
-      '<span class="mn-career-sync" id="hud-career-sync">SYNCING SAVED CAREER…</span>' +
+      '<span class="mn-career-sync" id="hud-career-sync">正在同步已保存的生涯…</span>' +
       '</div></section>' +
       '<section class="mn-map-picker" id="hud-map-picker" aria-label="Choose a battleground">' +
-      '<div class="mn-section-head">BATTLEGROUND</div>' +
+      '<div class="mn-section-head">战场</div>' +
       '<div class="mn-map-grid">' + maps + '</div>' +
       '</section>' +
       '<div class="mn-actions">' +
-      '<button id="hud-start"><span class="btn-main">PLAY VS BOTS</span>' +
-      '<span class="btn-sub" id="hud-start-sub">INSTANT SOLO MATCH</span></button>' +
+      '<button id="hud-start"><span class="btn-main">人机对战</span>' +
+      '<span class="btn-sub" id="hud-start-sub">立即开始单人局</span></button>' +
       '</div>' +
       '<div class="mn-quick" role="group" aria-label="More options">' +
-      '<button id="hud-online-open" type="button" aria-expanded="false">PLAY ONLINE<b class="mn-chev" aria-hidden="true">+</b></button>' +
-      '<button id="hud-leaderboard-open" type="button">LEADERBOARDS</button>' +
-      '<button id="hud-profile-menu-open" class="hud-profile-open" type="button">PROFILE' +
-      '<span class="mn-sr" id="hud-menu-profile-label">OPERATIVE · VANGUARD</span></button>' +
-      '<button id="hud-settings-open" type="button" aria-expanded="false" aria-controls="hud-menu-settings">SETTINGS<b class="mn-chev" aria-hidden="true">+</b></button>' +
+      '<button id="hud-online-open" type="button" aria-expanded="false">在线对战<b class="mn-chev" aria-hidden="true">+</b></button>' +
+      '<button id="hud-leaderboard-open" type="button">排行榜</button>' +
+      '<button id="hud-profile-menu-open" class="hud-profile-open" type="button">个人资料' +
+      '<span class="mn-sr" id="hud-menu-profile-label">干员 · 先锋</span></button>' +
+      '<button id="hud-settings-open" type="button" aria-expanded="false" aria-controls="hud-menu-settings">设置<b class="mn-chev" aria-hidden="true">+</b></button>' +
       '</div>' +
       '<section class="mn-settings" id="hud-menu-settings" role="region" aria-labelledby="hud-settings-open" hidden>' +
-      '<div class="mn-settings-title"><strong>GAME SETTINGS</strong><span>CHANGES SAVE ON THIS DEVICE</span></div>' +
+      '<div class="mn-settings-title"><strong>游戏设置</strong><span>更改会保存在本设备</span></div>' +
       '<div class="mn-settings-tuning">' +
-      '<label class="mn-setting" for="hud-look-sensitivity"><span><strong>LOOK SENSITIVITY</strong>' +
+      '<label class="mn-setting" for="hud-look-sensitivity"><span><strong>视角灵敏度</strong>' +
       '<output id="hud-look-sensitivity-output" for="hud-look-sensitivity">' +
       lookSensitivity.toFixed(2) + '×</output></span>' +
       '<input id="hud-look-sensitivity" type="range" min="' + SETTINGS_LIMITS.lookSensitivity.min +
       '" max="' + SETTINGS_LIMITS.lookSensitivity.max + '" step="' + SETTINGS_LIMITS.lookSensitivity.step +
       '" value="' + lookSensitivity + '"></label>' +
-      '<label class="mn-setting" for="hud-brightness"><span><strong>BRIGHTNESS</strong>' +
+      '<label class="mn-setting" for="hud-brightness"><span><strong>亮度</strong>' +
       '<output id="hud-brightness-output" for="hud-brightness">' +
       (brightnessEv > 0 ? '+' : '') + brightnessEv.toFixed(2) + ' EV</output></span>' +
       '<input id="hud-brightness" type="range" min="' + SETTINGS_LIMITS.brightnessEv.min +
@@ -3265,12 +3265,12 @@ export default class HUD {
       '" value="' + brightnessEv + '"></label>' +
       '</div>' +
       '<section class="mn-bindings-section" aria-labelledby="hud-bindings-title">' +
-      '<div class="mn-bindings-head"><strong id="hud-bindings-title">KEY BINDINGS</strong>' +
-      '<span>SELECT AN ACTION, THEN PRESS A KEY</span></div>' +
+      '<div class="mn-bindings-head"><strong id="hud-bindings-title">按键绑定</strong>' +
+      '<span>先选择操作，再按下按键</span></div>' +
       '<div class="mn-bindings">' + bindings + '</div>' +
       '</section>' +
-      '<div class="mn-settings-foot"><span class="mn-settings-mouse">MOUSE — AIM · LMB — FIRE · RMB — SCOPE · WHEEL — CYCLE</span>' +
-      '<button id="hud-settings-reset" type="button">RESET DEFAULTS</button>' +
+      '<div class="mn-settings-foot"><span class="mn-settings-mouse">鼠标 — 瞄准 · 左键 — 射击 · 右键 — 开镜 · 滚轮 — 切换</span>' +
+      '<button id="hud-settings-reset" type="button">恢复默认</button>' +
       '<span id="hud-settings-status" role="status" aria-live="polite" aria-atomic="true"></span></div>' +
       '</section>' +
       '</div>' +
@@ -3279,79 +3279,79 @@ export default class HUD {
       '<div id="hud-leaderboard" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="hud-lb-title">' +
       '<div class="lb-panel">' +
       '<div class="lb-accent"></div>' +
-      '<header class="lb-top"><div><small>TINY STRIKE NETWORK</small><h2 id="hud-lb-title">LEADERBOARDS</h2></div>' +
+      '<header class="lb-top"><div><small>TINY STRIKE 网络</small><h2 id="hud-lb-title">排行榜</h2></div>' +
       '<button id="hud-leaderboard-close" type="button" aria-label="Close leaderboard">×</button></header>' +
       '<div class="lb-toolbar"><div class="lb-identity"><span class="lb-avatar" id="hud-leaderboard-avatar" aria-hidden="true"><i></i></span>' +
-      '<span class="lb-identity-copy"><small>YOUR OPERATIVE</small><strong id="hud-leaderboard-name">Operative</strong>' +
-      '<span id="hud-leaderboard-character">VANGUARD</span></span>' +
-      '<button class="lb-profile-edit hud-profile-open" type="button">EDIT PROFILE</button></div>' +
+      '<span class="lb-identity-copy"><small>你的干员</small><strong id="hud-leaderboard-name">干员</strong>' +
+      '<span id="hud-leaderboard-character">先锋</span></span>' +
+      '<button class="lb-profile-edit hud-profile-open" type="button">编辑资料</button></div>' +
       '<div class="lb-tabs" role="tablist" aria-label="Leaderboard category">' +
-      '<button type="button" data-leaderboard-category="humans" role="tab">HUMANS</button>' +
-      '<button type="button" data-leaderboard-category="bots" role="tab">BOTS</button>' +
-      '<button type="button" data-leaderboard-category="overall" class="active" role="tab" aria-selected="true">OVERALL</button>' +
-      '</div><button id="hud-leaderboard-refresh" type="button">↻ REFRESH</button></div>' +
-      '<div class="lb-self-card" id="hud-leaderboard-self"><span><small>YOUR OVERALL RANK</small><strong>UNRANKED</strong></span>' +
-      '<span><small>SEASON SCORE</small><strong>0</strong></span><span><small>CAREER LEVEL</small><strong>1 · RECRUIT</strong></span>' +
-      '<span><small>ACHIEVEMENTS</small><strong>0/12</strong></span></div>' +
-      '<div class="lb-meta"><span id="hud-leaderboard-status">TOP 50 OPERATIVES</span></div>' +
+      '<button type="button" data-leaderboard-category="humans" role="tab">真人</button>' +
+      '<button type="button" data-leaderboard-category="bots" role="tab">人机</button>' +
+      '<button type="button" data-leaderboard-category="overall" class="active" role="tab" aria-selected="true">综合</button>' +
+      '</div><button id="hud-leaderboard-refresh" type="button">↻ 刷新</button></div>' +
+      '<div class="lb-self-card" id="hud-leaderboard-self"><span><small>你的综合排名</small><strong>未定级</strong></span>' +
+      '<span><small>赛季积分</small><strong>0</strong></span><span><small>生涯等级</small><strong>1 · 新兵</strong></span>' +
+      '<span><small>成就</small><strong>0/12</strong></span></div>' +
+      '<div class="lb-meta"><span id="hud-leaderboard-status">前 50 名干员</span></div>' +
       '<div id="hud-leaderboard-body"><div class="lb-state loading"><span class="lb-state-mark"></span>' +
-      '<strong>CONTACTING MATCH SERVERS…</strong></div></div>' +
-      '<details class="lb-dossier" id="hud-career-dossier"><summary><span><strong>CAREER RECORDS &amp; ACHIEVEMENTS</strong>' +
-      '<small id="hud-career-next-goal">NEXT: COMPLETE A MATCH TO SET YOUR FIRST RECORD</small></span><b aria-hidden="true">+</b></summary>' +
-      '<div class="lb-dossier-body"><section><header>PERSONAL BESTS</header><div class="lb-record-grid" id="hud-career-records"></div></section>' +
-      '<section><header>EARNED BADGES</header><div class="lb-badge-grid" id="hud-career-achievements"></div></section></div></details>' +
-      '<details class="lb-scoring"><summary><strong>SCORING DETAILS</strong>' +
-      '<span>SEE HOW RANKING POINTS ARE EARNED</span><b aria-hidden="true">+</b></summary>' +
-      '<div id="hud-leaderboard-rules">Wins matter most. Kills, headshots, objectives, and completed rounds add score.</div>' +
+      '<strong>正在连接比赛服务器…</strong></div></div>' +
+      '<details class="lb-dossier" id="hud-career-dossier"><summary><span><strong>生涯记录与成就</strong>' +
+      '<small id="hud-career-next-goal">下一步：完成一场对局以创下首个记录</small></span><b aria-hidden="true">+</b></summary>' +
+      '<div class="lb-dossier-body"><section><header>个人最佳</header><div class="lb-record-grid" id="hud-career-records"></div></section>' +
+      '<section><header>已获徽章</header><div class="lb-badge-grid" id="hud-career-achievements"></div></section></div></details>' +
+      '<details class="lb-scoring"><summary><strong>计分说明</strong>' +
+      '<span>了解排名积分如何获得</span><b aria-hidden="true">+</b></summary>' +
+      '<div id="hud-leaderboard-rules">胜利权重最高；击杀、爆头、任务目标与完成的回合也会加分。</div>' +
       '</details>' +
-      '<footer class="lb-foot"><span>COMPLETE MATCHES TO SCORE</span><span class="lb-desktop-hint">ESC — CLOSE</span></footer>' +
+      '<footer class="lb-foot"><span>完成对局即可得分</span><span class="lb-desktop-hint">ESC — 关闭</span></footer>' +
       '</div></div>' +
 
       // ------------------------------------------------ profile editor
       '<div id="hud-profile" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="hud-profile-title">' +
       '<div class="profile-panel"><div class="profile-accent"></div>' +
-      '<header class="profile-top"><div><small>OPERATIVE IDENTITY</small><h2 id="hud-profile-title">CUSTOMIZE PROFILE</h2></div>' +
+      '<header class="profile-top"><div><small>干员身份</small><h2 id="hud-profile-title">自定义资料</h2></div>' +
       '<button id="hud-profile-close" type="button" aria-label="Close profile editor">×</button></header>' +
-      '<form id="hud-profile-form"><label class="profile-name"><span>CALLSIGN</span>' +
-      '<input id="hud-profile-name" maxlength="20" autocomplete="nickname" spellcheck="false" value="Operative" ' +
-      'aria-describedby="hud-profile-name-help"><small id="hud-profile-name-help">Shown in matches and global rankings</small></label>' +
-      '<fieldset><legend>CHOOSE YOUR OPERATIVE</legend><div id="hud-profile-characters" class="profile-characters"></div></fieldset>' +
-      '<div class="profile-note"><strong>LOADOUT READY</strong><span>Your appearance is applied to your arms and player model.</span></div>' +
-      '<details class="profile-progress" id="hud-progress-details"><summary><strong>CAREER RECOVERY &amp; BACKUP</strong><span>BACK UP, RESTORE, OR DELIBERATELY START OVER</span><b>+</b></summary>' +
-      '<div class="profile-progress-body"><p>Your private progress key reconnects this callsign, XP, records, achievements, and ranks. Keep it secret.</p>' +
-      '<div class="profile-progress-actions"><button id="hud-progress-copy" type="button">COPY PRIVATE PROGRESS KEY</button>' +
+      '<form id="hud-profile-form"><label class="profile-name"><span>呼号</span>' +
+      '<input id="hud-profile-name" maxlength="20" autocomplete="nickname" spellcheck="false" value="干员" ' +
+      'aria-describedby="hud-profile-name-help"><small id="hud-profile-name-help">在对局与全球排名中显示</small></label>' +
+      '<fieldset><legend>选择你的干员</legend><div id="hud-profile-characters" class="profile-characters"></div></fieldset>' +
+      '<div class="profile-note"><strong>装备就绪</strong><span>外观会应用到你的手臂与角色模型。</span></div>' +
+      '<details class="profile-progress" id="hud-progress-details"><summary><strong>生涯恢复与备份</strong><span>备份、恢复，或有意识地重新开始</span><b>+</b></summary>' +
+      '<div class="profile-progress-body"><p>私密进度密钥可重新绑定此呼号、经验、记录、成就与排名，请妥善保管。</p>' +
+      '<div class="profile-progress-actions"><button id="hud-progress-copy" type="button">复制私密进度密钥</button>' +
       '<input id="hud-progress-key" type="password" autocomplete="off" spellcheck="false" placeholder="PASTE PRIVATE PROGRESS KEY">' +
-      '<button id="hud-progress-restore" type="button">RESTORE CAREER</button></div>' +
-      '<div class="profile-new-career" id="hud-progress-new-wrap"><span><strong>START OVER</strong><small>Permanently disconnect this browser from its current career.</small></span>' +
-      '<button id="hud-progress-new" type="button" aria-expanded="false" aria-controls="hud-progress-new-confirm">START NEW CAREER</button></div>' +
-      '<div class="profile-new-confirm" id="hud-progress-new-confirm" hidden aria-hidden="true"><span><strong>THIS CANNOT BE UNDONE WITHOUT YOUR OLD KEY</strong>' +
-      '<small>Your current XP, records, badges, and ranks will no longer be connected to this browser.</small></span>' +
-      '<button id="hud-progress-new-cancel" type="button">KEEP CURRENT CAREER</button>' +
-      '<button id="hud-progress-new-commit" type="button">YES, START NEW CAREER</button></div>' +
-      '<span id="hud-progress-status" role="status" aria-live="polite">THIS DEVICE RESUMES AUTOMATICALLY</span></div></details>' +
-      '<footer class="profile-actions"><button id="hud-profile-cancel" type="button">CANCEL</button>' +
-      '<button class="profile-save" type="submit">SAVE PROFILE</button></footer>' +
+      '<button id="hud-progress-restore" type="button">恢复生涯</button></div>' +
+      '<div class="profile-new-career" id="hud-progress-new-wrap"><span><strong>重新开始</strong><small>永久断开此浏览器与当前生涯的关联。</small></span>' +
+      '<button id="hud-progress-new" type="button" aria-expanded="false" aria-controls="hud-progress-new-confirm">新建生涯</button></div>' +
+      '<div class="profile-new-confirm" id="hud-progress-new-confirm" hidden aria-hidden="true"><span><strong>若没有旧密钥将无法撤销</strong>' +
+      '<small>你当前的经验、记录、徽章与排名将不再与此浏览器关联。</small></span>' +
+      '<button id="hud-progress-new-cancel" type="button">保留当前生涯</button>' +
+      '<button id="hud-progress-new-commit" type="button">确认新建生涯</button></div>' +
+      '<span id="hud-progress-status" role="status" aria-live="polite">本设备将自动继续</span></div></details>' +
+      '<footer class="profile-actions"><button id="hud-profile-cancel" type="button">取消</button>' +
+      '<button class="profile-save" type="submit">保存资料</button></footer>' +
       '</form></div></div>' +
 
       // ------------------------------------------------ game end
       '<div id="hud-end">' +
       '<div class="mn-scan"></div>' +
       '<div class="end-inner">' +
-      '<div id="hud-end-title">MISSION ACCOMPLISHED</div>' +
+      '<div id="hud-end-title">任务完成</div>' +
       '<div id="hud-end-sub"></div>' +
       '<div id="hud-end-score" class="hud-num">CT 0 : 0 T</div>' +
       '<div id="hud-end-kd"></div>' +
       '<div id="hud-end-rank"></div>' +
       '<section id="hud-end-rewards" class="end-rewards pending"><div class="end-reward-grid">' +
-      '<span><small>MATCH POINTS</small><strong id="hud-end-reward-points">SYNCING</strong></span>' +
-      '<span><small>OVERALL RANK</small><strong id="hud-end-reward-rank">—</strong></span>' +
-      '<span><small>CAREER</small><strong id="hud-end-reward-level">LEVEL 1 · RECRUIT</strong></span></div>' +
-      '<div class="end-xp"><div><span id="hud-end-xp-fill"></span></div><small id="hud-end-xp-label">VERIFYING MATCH REWARDS…</small></div>' +
-      '<div id="hud-end-unlocks" class="end-unlocks"><span class="steady">REWARDS WILL APPEAR HERE</span></div></section>' +
-      '<div class="end-actions"><button id="hud-restart"><span class="btn-main" id="hud-restart-main">PLAY AGAIN</span>' +
-      '<span class="btn-sub" id="hud-restart-sub">SAME MAP · VS BOTS</span></button>' +
-      '<button id="hud-end-leaderboard"><span class="btn-main">VIEW LEADERBOARD</span>' +
-      '<span class="btn-sub">YOUR RANK · GLOBAL RIVALS</span></button></div>' +
+      '<span><small>对局积分</small><strong id="hud-end-reward-points">同步中</strong></span>' +
+      '<span><small>综合 排名</small><strong id="hud-end-reward-rank">—</strong></span>' +
+      '<span><small>生涯</small><strong id="hud-end-reward-level">1 级 · 新兵</strong></span></div>' +
+      '<div class="end-xp"><div><span id="hud-end-xp-fill"></span></div><small id="hud-end-xp-label">正在核验对局奖励…</small></div>' +
+      '<div id="hud-end-unlocks" class="end-unlocks"><span class="steady">奖励将显示在这里</span></div></section>' +
+      '<div class="end-actions"><button id="hud-restart"><span class="btn-main" id="hud-restart-main">再来一局</span>' +
+      '<span class="btn-sub" id="hud-restart-sub">同地图 · 人机对战</span></button>' +
+      '<button id="hud-end-leaderboard"><span class="btn-main">查看排行榜</span>' +
+      '<span class="btn-sub">你的排名 · 全球对手</span></button></div>' +
       '</div></div>' +
 
       // ------------------------------------------------ debug fps
@@ -3368,7 +3368,7 @@ export default class HUD {
 #hud {
   position: fixed; inset: 0; overflow: hidden; z-index: 10;
   pointer-events: none; user-select: none; -webkit-user-select: none;
-  font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, system-ui, sans-serif;
   font-stretch: condensed;
   color: #9ab26b;
   -webkit-font-smoothing: antialiased;

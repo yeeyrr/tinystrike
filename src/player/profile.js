@@ -26,8 +26,8 @@ const character = (definition) => Object.freeze({
 export const PLAYER_CHARACTERS = Object.freeze([
   character({
     id: 'vanguard',
-    label: 'Vanguard',
-    description: 'Classic tactical kit',
+    label: '先锋',
+    description: '经典战术装具',
     swatch: '#5279a5',
     skin: '#c98f6d',
     headgear: 'helmet',
@@ -38,8 +38,8 @@ export const PLAYER_CHARACTERS = Object.freeze([
   }),
   character({
     id: 'ranger',
-    label: 'Ranger',
-    description: 'Field green recon gear',
+    label: '游骑兵',
+    description: '野战绿侦察装具',
     swatch: '#74895c',
     skin: '#a96848',
     headgear: 'cap',
@@ -50,8 +50,8 @@ export const PLAYER_CHARACTERS = Object.freeze([
   }),
   character({
     id: 'breacher',
-    label: 'Breacher',
-    description: 'Heavy sandstorm armor',
+    label: '爆破手',
+    description: '重型沙暴装甲',
     swatch: '#b18457',
     skin: '#78452f',
     headgear: 'wrap',
@@ -62,8 +62,8 @@ export const PLAYER_CHARACTERS = Object.freeze([
   }),
   character({
     id: 'shadow',
-    label: 'Shadow',
-    description: 'Low-profile covert kit',
+    label: '暗影',
+    description: '低可视隐蔽装具',
     swatch: '#594f69',
     skin: '#d3a17f',
     headgear: 'balaclava',

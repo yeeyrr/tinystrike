@@ -304,7 +304,7 @@ export default class Multiplayer {
     const room = this._ui.room.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     const mode = this._ui.mode.value === 'humans' ? 'humans' : 'mixed';
     if (action === 'join' && !room) {
-      this._status('Enter a room code to join.', true);
+      this._status('请输入房间码加入。', true);
       return;
     }
     this._setConnecting(true);
@@ -317,17 +317,17 @@ export default class Multiplayer {
     // room input until the server confirms that this window owns the ranked
     // seat; a duplicate tab may need to retry as an unranked guest.
     this._pendingProfile = { name, characterId };
-    this._status('Securing ranked identity…');
+    this._status('正在获取排名身份…');
 
     let leaderboardToken = '';
     if (this.game.leaderboard && typeof this.game.leaderboard.ensureSession === 'function') {
       try {
         leaderboardToken = await this.game.leaderboard.ensureSession({ refresh: true });
       } catch {
-        this._status('Leaderboard offline — joining without rank sync.');
+        this._status('排行榜离线 — 将以不同步排名的方式加入。');
       }
     }
-    this._status('Connecting…');
+    this._status('连接中…');
 
     this._openSocket({
       type: 'hello',
@@ -419,7 +419,7 @@ export default class Multiplayer {
     try {
       endpoint = resolveWebSocketEndpoint();
     } catch (error) {
-      this._status(error.message || 'Online service configuration is invalid.', true);
+      this._status(error.message || '在线服务配置无效。', true);
       this._setConnecting(false);
       return;
     }
@@ -429,7 +429,7 @@ export default class Multiplayer {
       socket = new WebSocket(endpoint);
     } catch {
       if (reconnecting) this._scheduleReconnect();
-      else this._status('Could not reach the online service.', true);
+      else this._status('无法连接在线服务。', true);
       this._setConnecting(false);
       return;
     }
@@ -452,7 +452,7 @@ export default class Multiplayer {
         this._localPlaceholderExplicit = false;
         this._seatNameHealed = false;
         if (this._ui?.name) this._ui.name.value = retryHello.name;
-        this._status('Ranked profile already active here — joining this window as an unranked guest…');
+        this._status('排名档案已在此处激活 — 本窗口将以未定级访客身份加入…');
         this.connected = false;
         this.socket = null;
         socket.close();
@@ -463,7 +463,7 @@ export default class Multiplayer {
     });
     socket.addEventListener('close', (event) => this._onSocketClose(socket, event));
     socket.addEventListener('error', () => {
-      if (!reconnecting) this._status('Could not reach the online service.', true);
+      if (!reconnecting) this._status('无法连接在线服务。', true);
       if (!reconnecting) this._setConnecting(false);
     });
   }
@@ -494,15 +494,15 @@ export default class Multiplayer {
       }
       this._sessionTakenOver = true;
       this._startCanonicalSync(
-        'MATCH ACTIVE IN ANOTHER TAB',
-        'This seat was resumed elsewhere. It will stay here safely paused unless that tab closes.',
+        '对局正在另一个标签页中进行',
+        '该席位已在别处恢复。除非那个标签页关闭，否则这里会保持安全暂停。',
       );
-      this._status('This match is active in another tab.');
+      this._status('本场对局正在另一个标签页中进行。');
       this._scheduleResumeOwnershipCheck('takeover');
       return true;
     }
     if (this.active || this.syncing) {
-      this._startCanonicalSync('RECONNECTING', 'Connection interrupted. Recovering the latest match state…');
+      this._startCanonicalSync('正在重连', '连接中断，正在恢复最新对局状态…');
     }
     if (this.localId && this.roomCode && this.reconnectToken) this._scheduleReconnect();
     else this._showDisconnected();
@@ -521,7 +521,7 @@ export default class Multiplayer {
     this._lastTakeoverContestAt = Date.now();
     this._sessionTakenOver = false;
     this._persistResumeTicket();
-    this._startCanonicalSync('RECLAIMING THIS MATCH', 'Another tab tried to take this seat. Restoring this window…');
+    this._startCanonicalSync('正在重新接管本场对局', '另一个标签页尝试接管该席位，正在恢复本窗口…');
     this._reconnectAttempts = 0;
     if (this._reconnectTimer) clearTimeout(this._reconnectTimer);
     this._reconnectTimer = null;
@@ -533,7 +533,7 @@ export default class Multiplayer {
     if (this._reconnectTimer || this.socket) return;
     if (this._reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
       this._showDisconnected();
-      if (this.active) this.game.events.emit('hud:notice', { text: 'Still offline — recovery will retry when the connection returns.' });
+      if (this.active) this.game.events.emit('hud:notice', { text: '仍然离线 — 网络恢复后会重试恢复。' });
       this._reconnectTimer = setTimeout(() => {
         this._reconnectTimer = null;
         this._reconnectAttempts = 0;
@@ -545,9 +545,9 @@ export default class Multiplayer {
     const delay = Math.min(5_000, 500 * (2 ** this._reconnectAttempts));
     this._reconnectAttempts++;
     this._reconnecting = true;
-    this._status(`Connection interrupted — reconnecting (${this._reconnectAttempts}/${MAX_RECONNECT_ATTEMPTS})…`);
+    this._status(`连接中断 — 正在重连（${this._reconnectAttempts}/${MAX_RECONNECT_ATTEMPTS}）…`);
     if (this.active && this._reconnectAttempts === 1) {
-      this.game.events.emit('hud:notice', { text: 'Connection interrupted — reconnecting…' });
+      this.game.events.emit('hud:notice', { text: '连接中断 — 正在重连…' });
     }
     this._reconnectTimer = setTimeout(() => {
       this._reconnectTimer = null;
@@ -564,9 +564,9 @@ export default class Multiplayer {
   }
 
   _showDisconnected() {
-    this._status('Disconnected from the room server.', true);
+    this._status('已断开与房间服务器的连接。', true);
     if (this.active || this.syncing) {
-      this._startCanonicalSync('CONNECTION LOST', 'Waiting for the room server. Gameplay is paused until state is restored.');
+      this._startCanonicalSync('连接已断开', '正在等待房间服务器，状态恢复前游戏暂停。');
       return;
     }
     if (!this.active && this._ui) {
@@ -699,7 +699,7 @@ export default class Multiplayer {
    * hidden invited any same-origin tab construction to "recover" — i.e. steal
    * — a healthy live session. The theft closed this tab's socket (4001) and
    * then bounced the seat between the two tabs on every focus change, each
-   * bounce a full disconnect + canonical resync: remotely visible as players
+   * bounce a full disconnect + 标准重同步: remotely visible as players
    * and bots snapping back to round spawns and the HUD timer looping between
    * zero and the round-end/freeze countdown. A tab that is truly gone
    * (closed, crashed, or frozen by the browser) stops beating within seconds
@@ -756,7 +756,7 @@ export default class Multiplayer {
         this._restoreResumeTicket();
       }, Math.max(250, RESUME_OWNER_STALE_MS - age + 100));
       this._resumeClaimTimer?.unref?.();
-      this._status('An existing match is active in another tab. Waiting to recover it if that tab closes.');
+      this._status('另一个标签页中有进行中的对局，将在其关闭后尝试恢复。');
       return false;
     }
 
@@ -777,9 +777,9 @@ export default class Multiplayer {
     this._resumeDisabled = false;
     this._sessionTakenOver = false;
     this._reconnectAttempts = 0;
-    this._startCanonicalSync('RESTORING YOUR MATCH', 'Loading the latest server state…');
+    this._startCanonicalSync('正在恢复你的对局', '正在加载最新服务器状态…');
     this._setConnecting(true);
-    this._status('Recovering your previous room…');
+    this._status('正在恢复你之前的房间…');
     this._persistResumeTicket();
     this._openSocket({
       type: 'hello',
@@ -792,7 +792,7 @@ export default class Multiplayer {
     return true;
   }
 
-  _startCanonicalSync(title = 'RECONNECTING', detail = 'Synchronizing the latest match state…') {
+  _startCanonicalSync(title = '正在重连', detail = '正在同步最新对局状态…') {
     const first = !this.syncing;
     this.syncing = true;
     this._authoritySuspended = true;
@@ -816,14 +816,14 @@ export default class Multiplayer {
 
   _forceReconnectForSync() {
     if (!this.roomCode || !this.reconnectToken) return false;
-    this._startCanonicalSync('RECONNECTING', 'The old connection stopped responding. Replacing it…');
+    this._startCanonicalSync('正在重连', '旧连接无响应，正在替换…');
     this._reconnectAttempts = 0;
     if (this._reconnectTimer) clearTimeout(this._reconnectTimer);
     this._reconnectTimer = null;
     const socket = this.socket;
     if (socket) {
       this._localReconnectSockets.add(socket);
-      try { socket.close(4001, 'canonical resync'); } catch { /* close can race suspension */ }
+      try { socket.close(4001, '标准重同步'); } catch { /* close can race suspension */ }
       setTimeout(() => {
         if (this.socket !== socket) return;
         this.socket = null;
@@ -842,7 +842,7 @@ export default class Multiplayer {
     if (this._sessionTakenOver) {
       if (this._freshForeignResumeTicket()) {
         this._scheduleResumeOwnershipCheck(reason);
-        this._status('This match is active in another tab.');
+        this._status('本场对局正在另一个标签页中进行。');
         return false;
       }
       this._sessionTakenOver = false;
@@ -858,7 +858,7 @@ export default class Multiplayer {
       return this._forceReconnectForSync();
     }
     this._reconnectAttempts = 0;
-    this._startCanonicalSync('SYNCING MATCH', 'Applying the latest server state before play resumes…');
+    this._startCanonicalSync('正在同步对局', '正在应用最新服务器状态，随后恢复游戏…');
     const socketOpen = this.socket && this.socket.readyState === 1;
     if (socketOpen && this.connected) {
       this._send({ type: 'sync_request', reason });
@@ -884,7 +884,7 @@ export default class Multiplayer {
       matchId: this.matchId,
       snapshotSeq: this._snapshotSeq,
     });
-    this.game?.events?.emit('hud:notice', { text: 'Latest server state restored.' });
+    this.game?.events?.emit('hud:notice', { text: '最新服务器状态已恢复。' });
     return true;
   }
 
@@ -913,9 +913,9 @@ export default class Multiplayer {
     this._roomDirectoryController = typeof AbortController === 'function' ? new AbortController() : null;
     this._ui.refresh.classList.add('loading');
     this._ui.refresh.disabled = true;
-    this._ui.roomsMeta.textContent = 'SCANNING…';
+    this._ui.roomsMeta.textContent = '扫描中…';
     if (!this._ui.rooms.children.length) {
-      this._ui.rooms.innerHTML = '<div class="mp-room-state"><i></i><strong>SCANNING LIVE ROOMS</strong><small>Contacting Tiny Strike Network…</small></div>';
+      this._ui.rooms.innerHTML = '<div class="mp-room-state"><i></i><strong>正在扫描在线房间</strong><small>正在连接 TINY STRIKE 网络…</small></div>';
     }
     try {
       const result = await fetchRoomDirectory({ signal: this._roomDirectoryController?.signal });
@@ -923,8 +923,8 @@ export default class Multiplayer {
       this._renderRooms(result.rooms);
     } catch (error) {
       if (request !== this._roomDirectoryRequest || error?.name === 'AbortError') return;
-      this._ui.roomsMeta.textContent = 'DISCOVERY OFFLINE';
-      this._ui.rooms.innerHTML = '<div class="mp-room-state error"><b>!</b><strong>ROOM LIST UNAVAILABLE</strong><small>Direct room codes still work.</small></div>';
+      this._ui.roomsMeta.textContent = '房间发现服务离线';
+      this._ui.rooms.innerHTML = '<div class="mp-room-state error"><b>!</b><strong>房间列表不可用</strong><small>仍可使用房间码直接加入。</small></div>';
     } finally {
       if (request === this._roomDirectoryRequest) {
         this._ui.refresh.classList.remove('loading');
@@ -938,9 +938,9 @@ export default class Multiplayer {
     if (!this._ui) return;
     const visible = Array.isArray(rooms) ? rooms : [];
     const open = visible.filter((room) => room.joinable).length;
-    this._ui.roomsMeta.textContent = `${open} OPEN · ${visible.length} LIVE`;
+    this._ui.roomsMeta.textContent = `${open} 个开放 · ${visible.length} 个在线`;
     if (!visible.length) {
-      this._ui.rooms.innerHTML = '<div class="mp-room-state empty"><b>+</b><strong>NO LIVE ROOMS YET</strong><small>Create one and be the first in.</small></div>';
+      this._ui.rooms.innerHTML = '<div class="mp-room-state empty"><b>+</b><strong>暂无在线房间</strong><small>创建一个，成为第一个进入的人。</small></div>';
       return;
     }
 
@@ -953,11 +953,11 @@ export default class Multiplayer {
         ? `${room.players}<small>+${room.reservedPlayers - room.players}</small>`
         : String(room.players);
       return `<button type="button" class="mp-room-card${unavailable}" data-room-code="${room.code}"${disabled} ` +
-        `style="--room-a:${colors[0]};--room-b:${colors[1]};--room-c:${colors[2]}" aria-label="Join room ${room.code}">` +
+        `style="--room-a:${colors[0]};--room-b:${colors[1]};--room-c:${colors[2]}" aria-label="加入房间 ${room.code}">` +
         '<span class="mp-room-art" aria-hidden="true"><i></i></span>' +
         `<span class="mp-room-copy"><strong>${room.code}</strong><small>${view.map.name.toUpperCase()} · ${view.modeLabel}</small></span>` +
         `<span class="mp-room-phase"><b>${view.status.label}</b><small>${view.status.detail}</small></span>` +
-        `<span class="mp-room-count"><strong>${current}<em>/${room.maxPlayers}</em></strong><small>PLAYERS</small></span>` +
+        `<span class="mp-room-count"><strong>${current}<em>/${room.maxPlayers}</em></strong><small>玩家</small></span>` +
         '</button>';
     }).join('');
     for (const button of this._ui.rooms.querySelectorAll('.mp-room-card:not(.unavailable)')) {
@@ -1080,7 +1080,7 @@ export default class Multiplayer {
       if (this.isHost) this.setMap(requested);
       else {
         this._applyRoomMap(this.mapId);
-        this.game.events.emit('hud:notice', { text: 'Only the room host can change the map.' });
+        this.game.events.emit('hud:notice', { text: '只有房主可以更换地图。' });
       }
     });
     ev.on('profile:changed', (event) => {
@@ -1141,9 +1141,9 @@ export default class Multiplayer {
     };
     this._onNetworkOffline = () => {
       if (!this.active && !this.connected) return;
-      this._startCanonicalSync('OFFLINE', 'Network connection lost. Waiting to restore the latest room state…');
+      this._startCanonicalSync('OFFLINE', '网络连接中断，正在等待恢复最新房间状态…');
       if (this.socket) {
-        try { this.socket.close(4000, 'browser offline'); } catch { /* browser owns final close */ }
+        try { this.socket.close(4000, '浏览器离线'); } catch { /* browser owns final close */ }
       }
     };
 
@@ -1351,12 +1351,12 @@ export default class Multiplayer {
         const unrankedSeat = !this.isRankedParticipant();
         this._status(this._pendingLiveJoin
           ? `Match in progress — joining as spectator${this.joinRound ? ` until round ${this.joinRound}` : ''}.` +
-            (unrankedSeat ? ' This seat is unranked.' : '')
+            (unrankedSeat ? ' 该席位为未定级。' : '')
           : unrankedSeat
             ? (this._unrankedIdentityConflict
-                ? 'Room joined as an unranked guest; your other window keeps leaderboard credit.'
-                : 'Room joined unranked because leaderboard identity is unavailable; the match remains playable.')
-            : 'Room joined. Choose a side and wait for the host.');
+                ? '已以未定级访客身份加入房间；你的另一个窗口保留排行榜计分。'
+                : '因排行榜身份不可用而以未定级身份加入；对局仍可正常进行。')
+            : '已加入房间，请选择阵营并等待房主开始。');
         break;
       case 'lobby':
         if (!this._handleHostChanged(message, {
@@ -1527,7 +1527,7 @@ export default class Multiplayer {
         break;
       case 'error':
         this._setConnecting(false);
-        this._status(message.message || 'Online error.', true);
+        this._status(message.message || '在线服务错误。', true);
         if (this._reconnecting && this.socket) {
           const failed = this.socket;
           this.socket = null;
@@ -1538,7 +1538,7 @@ export default class Multiplayer {
             this._resumeDisabled = true;
             this._clearResumeTicket({ allMatching: true });
             this.reconnectToken = '';
-            this._startCanonicalSync('SESSION EXPIRED', 'That room seat is no longer available. Returning to the main menu…');
+            this._startCanonicalSync('会话已过期', '该房间席位已不可用，正在返回主菜单…');
             setTimeout(() => {
               try { globalThis.location?.reload?.(); } catch { /* test/embedded context */ }
             }, 1_500);
@@ -1631,7 +1631,7 @@ export default class Multiplayer {
     }
     this.game?.events?.emit('leaderboard:submit-error', {
       payload: matchId ? { matchId } : {},
-      error: String(message.message || 'Match rewards could not be recorded.'),
+      error: String(message.message || '无法记录对局奖励。'),
       code: String(message.code || 'leaderboard_submission_failed'),
       permanent: true,
       source: 'room-server',
@@ -1673,8 +1673,8 @@ export default class Multiplayer {
     if (!this.isRankedParticipant()) {
       this.game.events.emit('hud:notice', {
         text: this._unrankedIdentityConflict
-          ? 'Unranked guest — your other window keeps leaderboard credit.'
-          : 'Unranked room seat — leaderboard identity is unavailable.',
+          ? '未定级访客 — 你的另一个窗口保留排行榜计分。'
+          : '未定级房间席位 — 排行榜身份不可用。',
       });
     }
     if (this.game.viewmodel?.applyProfileAppearance) {
@@ -1713,7 +1713,7 @@ export default class Multiplayer {
         this.game.player.spectatorReady = true;
       }
       this.game.events.emit('hud:notice', {
-        text: `Joined mid-round — spectating until round ${this.joinRound || currentRound + 1}.`,
+        text: `已在回合中途加入 — 观战至下一回合${this.joinRound || currentRound + 1}.`,
       });
       this.game.events.emit('network:waiting-for-round', {
         round: this.joinRound || currentRound + 1,
@@ -1844,7 +1844,7 @@ export default class Multiplayer {
     this.waitingForNextRound = false;
     this.joinRound = null;
     this.game.events.emit('network:ready', { round: round || this.game.state.round });
-    this.game.events.emit('hud:notice', { text: 'Round started — you are now deployed.' });
+    this.game.events.emit('hud:notice', { text: '回合开始 — 你已部署。' });
   }
 
   _rebuildRemotes() {
@@ -1970,7 +1970,7 @@ export default class Multiplayer {
     for (const remote of this.remotePlayers) {
       if (!remote.mesh) continue;
       // A correction beyond any legitimate per-tick movement is a teleport —
-      // a round respawn, or a canonical resync after this tab was hidden.
+      // a round respawn, or a 标准重同步 after this tab was hidden.
       // Snap instead of rendering the operative sliding across the map from
       // its stale spot (or from the round spawn it was just reset to).
       if (remote.position.distanceToSquared(remote.targetPosition) > 36) {
@@ -2133,7 +2133,7 @@ export default class Multiplayer {
       // snapshot owns the actual spawn/reset and keeps every client aligned.
       this.waitingForNextRound = false;
       this.game.events.emit('network:ready', { round: remoteRound });
-      this.game.events.emit('hud:notice', { text: 'Round started — you are now deployed.' });
+      this.game.events.emit('hud:notice', { text: '回合开始 — 你已部署。' });
     }
     if (snapshot.state && this.game.rounds && typeof this.game.rounds.applyNetworkSnapshot === 'function') {
       this.game.rounds.applyNetworkSnapshot(snapshot.state);
@@ -2370,26 +2370,26 @@ export default class Multiplayer {
       <div id="mp-connect">
         <div class="mp-connect-grid">
           <div class="mp-create-side">
-            <div class="mp-title"><span>ONLINE PLAY</span><small>CREATE OR JOIN A FIRETEAM</small></div>
-            <label class="mp-field-label" for="mp-name">CALLSIGN</label>
-            <div class="mp-row"><input id="mp-name" maxlength="20" value="${savedName.replace(/[<&\"]/g, '')}" placeholder="Callsign" autocomplete="nickname"></div>
+            <div class="mp-title"><span>在线对战</span><small>创建或加入小队</small></div>
+            <label class="mp-field-label" for="mp-name">呼号</label>
+            <div class="mp-row"><input id="mp-name" maxlength="20" value="${savedName.replace(/[<&\"]/g, '')}" placeholder="呼号" autocomplete="nickname"></div>
             <div class="mp-row">
-              <select id="mp-mode" aria-label="Room mode"><option value="mixed">HUMANS + BOTS</option><option value="humans">HUMANS ONLY</option></select>
-              <input id="mp-room" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocomplete="off">
+              <select id="mp-mode" aria-label="房间模式"><option value="mixed">真人 + 人机</option><option value="humans">仅真人</option></select>
+              <input id="mp-room" maxlength="6" placeholder="房间码" aria-label="房间码" autocomplete="off">
             </div>
-            <div class="mp-actions"><button id="mp-create" type="button">CREATE ROOM</button><button id="mp-join" type="button">JOIN CODE</button></div>
-            <div id="mp-status">Choose a live room, create one, or enter a code.</div>
+            <div class="mp-actions"><button id="mp-create" type="button">创建房间</button><button id="mp-join" type="button">输入房间码加入</button></div>
+            <div id="mp-status">选择一个在线房间、创建房间，或输入房间码。</div>
           </div>
           <section class="mp-directory" aria-labelledby="mp-directory-title">
-            <div class="mp-directory-head"><div><span id="mp-directory-title">LIVE ROOMS</span><small id="mp-rooms-meta">SCANNING…</small></div><button id="mp-refresh" type="button" aria-label="Refresh rooms" title="Refresh rooms">↻</button></div>
+            <div class="mp-directory-head"><div><span id="mp-directory-title">在线房间</span><small id="mp-rooms-meta">扫描中…</small></div><button id="mp-refresh" type="button" aria-label="刷新房间" title="刷新房间">↻</button></div>
             <div id="mp-rooms" role="list" aria-live="polite"></div>
           </section>
         </div>
       </div>
       <div id="mp-lobby" style="display:none">
-        <div class="mp-title">ROOM <span id="mp-code"></span></div>
+        <div class="mp-title">房间 <span id="mp-code"></span></div>
         <div id="mp-roster"></div>
-        <div class="mp-actions"><button id="mp-ct">JOIN CT</button><button id="mp-t">JOIN T</button><button id="mp-start">START MATCH</button><button id="mp-leave">LEAVE</button></div>
+        <div class="mp-actions"><button id="mp-ct">加入反恐方</button><button id="mp-t">加入恐怖方</button><button id="mp-start">开始对局</button><button id="mp-leave">离开</button></div>
         <div id="mp-lobby-status"></div>
       </div>`;
     const syncOverlay = document.createElement('div');
@@ -2397,8 +2397,8 @@ export default class Multiplayer {
     syncOverlay.setAttribute('role', 'status');
     syncOverlay.setAttribute('aria-live', 'assertive');
     syncOverlay.innerHTML = '<div class="mp-sync-card"><i aria-hidden="true"></i>' +
-      '<strong id="mp-sync-title">RECONNECTING</strong>' +
-      '<span id="mp-sync-detail">Synchronizing the latest match state…</span></div>';
+      '<strong id="mp-sync-title">正在重连</strong>' +
+      '<span id="mp-sync-detail">正在同步最新对局状态…</span></div>';
     const style = document.createElement('style');
     style.textContent = `
       #hud #mp-panel { width:min(920px,94vw); padding:14px 18px; margin-top:4px; border:1px solid rgba(154,178,107,.35); background:linear-gradient(160deg,rgba(17,23,11,.94),rgba(4,7,4,.92)); pointer-events:auto; }
@@ -2510,23 +2510,23 @@ export default class Multiplayer {
 
   _renderLobby() {
     if (!this._ui || !this._ui.roster) return;
-    this._ui.code.textContent = `${this.roomCode} · ${this.mode === 'humans' ? 'HUMANS ONLY' : 'HUMANS + BOTS'} · ${mapById(this.mapId).name.toUpperCase()}`;
+    this._ui.code.textContent = `${this.roomCode} · ${this.mode === 'humans' ? '仅真人' : '真人 + 人机'} · ${mapById(this.mapId).name.toUpperCase()}`;
     this._ui.mode.value = this.mode;
     this._ui.mode.disabled = !this.isHost;
     this._ui.mode.onchange = () => this._send({ type: 'set_mode', mode: this._ui.mode.value });
     this._ui.roster.innerHTML = this.roster.map((p) => {
-      const unranked = !this.isRankedParticipant() && p.id === this.localId ? ' · UNRANKED' : '';
+      const unranked = !this.isRankedParticipant() && p.id === this.localId ? ' · 未定级' : '';
       const name = this._humanCallsign(p.name, p.id);
       return `<div class="mp-player ${p.team}"><span>${String(name).replace(/[<&]/g, '')}${p.host ? ' ★' : ''}${unranked}</span><span>${p.team.toUpperCase()}</span></div>`;
     }).join('');
     this._ui.start.style.display = this.isHost ? 'block' : 'none';
     const roomStatus = this.isHost
-      ? 'You are host. Start when the teams are ready.'
-      : 'Waiting for the host to start.';
+      ? '你是房主，双方就绪后即可开始。'
+      : '等待房主开始。';
     this._status(roomStatus + (!this.isRankedParticipant()
       ? (this._unrankedIdentityConflict
-          ? ' This window is unranked; your other window keeps leaderboard credit.'
-          : ' This room seat is unranked while leaderboard identity is unavailable.')
+          ? ' 本窗口为未定级；你的另一个窗口保留排行榜计分。'
+          : ' 排行榜身份不可用期间，该房间席位为未定级。')
       : ''));
   }
 

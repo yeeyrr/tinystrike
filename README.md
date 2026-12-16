@@ -3,6 +3,7 @@
 [English](README.md) | [简体中文](README-zh.md)
 
 A fast, Counter-Strike-inspired bomb-defusal FPS that runs entirely in the browser. Three.js rendering, procedural textures, synthesized WebAudio, bot AI — no traditional application build required.
+All content is programmatically generated. Some lag during the first two rounds is normal; it will disappear once the browser has finished buffering.
 
 **[Play Tiny Strike](https://guyzyskind.com/tinystrike/)**
 

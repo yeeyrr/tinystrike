@@ -3,6 +3,7 @@
 [English](README.md) | [简体中文](README-zh.md)
 
 一款灵感来自《反恐精英》的快速拆弹 FPS 游戏，完全在浏览器中运行。采用 Three.js 渲染、程序化纹理、WebAudio 合成音效以及 Bot AI。
+所有内容由程序生成，前两回合会卡顿属正常，浏览器缓冲后卡顿消失。
 
 **[开始游戏（英文原版）](https://guyzyskind.com/tinystrike/)**
 
